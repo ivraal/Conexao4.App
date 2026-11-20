@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:Conexao4.App.Pages"
+    x:Class="Conexao4.App.AppShell"
+    Shell.FlyoutBehavior="Disabled"
+    Title="Conexão 4 Café">
+
+    <!-- Login separado do menu -->
+    <ShellContent
+        Title="Login"
+        Route="login"
+        Shell.TabBarIsVisible="False"
+        ContentTemplate="{DataTemplate pages:LoginPage}" />
+
+    <!-- Navegação do cliente -->
+    <TabBar
+        Route="cliente"
+        Shell.TabBarBackgroundColor="#241109"
+        Shell.TabBarForegroundColor="#E87508"
+        Shell.TabBarTitleColor="#E87508"
+        Shell.TabBarUnselectedColor="#F8F1E9">
+
+        <!-- Início -->
+        <Tab
+            Title="Início"
+            Route="inicio"
+            Icon="tab_inicio.png">
+
+            <ShellContent
+                Route="home"
+                ContentTemplate="{DataTemplate pages:HomePage}" />
+        </Tab>
+
+        <!-- Cardápio -->
+        <Tab
+            Title="Cardápio"
+            Route="cardapio"
+            Icon="tab_cardapio.png">
+
+            <ShellContent
+                Route="cardapiopagina"
+                ContentTemplate="{DataTemplate pages:CardapioPage}" />
+        </Tab>
+
+        <!-- Carrinho -->
+        <Tab
+            Title="Carrinho"
+            Route="carrinho"
+            Icon="tab_carrinho.png">
+
+            <ShellContent
+                Route="carrinhopagina"
+                ContentTemplate="{DataTemplate pages:CarrinhoPage}" />
+        </Tab>
+
+        <!-- Pedidos -->
+        <Tab
+            Title="Pedidos"
+            Route="pedidos"
+            Icon="tab_pedidos.png">
+
+            <ShellContent
+                Route="meuspedidos"
+                ContentTemplate="{DataTemplate pages:MeusPedidosPage}" />
+        </Tab>
+
+        <!-- Perfil -->
+        <Tab
+            Title="Perfil"
+            Route="perfil"
+            Icon="tab_perfil.png">
+
+            <ShellContent
+                Route="perfilpagina"
+                ContentTemplate="{DataTemplate pages:PerfilPage}" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>

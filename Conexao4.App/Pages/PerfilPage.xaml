@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Conexao4.App.Pages.PerfilPage"
+    Title="Meu Perfil"
+    BackgroundColor="#F8F1E9">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="20"
+            MaximumWidthRequest="680"
+            HorizontalOptions="Fill">
+
+            <!-- Cabeçalho -->
+            <Border
+                BackgroundColor="#241109"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="20">
+
+                <Grid ColumnDefinitions="65,*"
+                      ColumnSpacing="12">
+
+                    <Image
+                        Source="conexao4_logo_login.png"
+                        WidthRequest="60"
+                        HeightRequest="60"
+                        Aspect="AspectFit" />
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        VerticalOptions="Center"
+                        Spacing="5">
+
+                        <Label
+                            Text="Meu Perfil"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="White" />
+
+                        <Label
+                            Text="CONEXÃO 4 CAFÉ &amp; BISTRÔ"
+                            FontSize="11"
+                            TextColor="#D8A064" />
+
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Minha conta -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EAD9C7"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 18"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="Minha conta"
+                        FontSize="23"
+                        FontAttributes="Bold"
+                        TextColor="#321B10" />
+
+                    <BoxView
+                        Color="#EAD9C7"
+                        HeightRequest="1" />
+
+                    <Label
+                        Text="Bem-vindo à Conexão 4!"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#74452B" />
+
+                    <Label
+                        Text="Aqui você poderá consultar e gerenciar as informações da sua conta."
+                        FontSize="14"
+                        TextColor="#736257" />
+
+                    <Label
+                        Text="Os dados pessoais serão integrados futuramente ao sistema de usuários."
+                        FontSize="12"
+                        TextColor="#94745E" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sair da conta -->
+            <Button
+                Text="Sair da conta"
+                BackgroundColor="White"
+                BorderColor="#C66A55"
+                BorderWidth="1"
+                TextColor="#B44837"
+                FontAttributes="Bold"
+                FontSize="16"
+                HeightRequest="54"
+                CornerRadius="14"
+                Clicked="Sair_Clicked" />
+
+            <Label
+                Text="BOAS CONEXÕES, GRANDES MOMENTOS."
+                FontSize="10"
+                TextColor="#A68C79"
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

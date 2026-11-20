@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:Conexao4.App.Pages"
+    x:Class="Conexao4.App.Pages.DetalheProdutoPage"
+    Title="Detalhes do Produto"
+    BackgroundColor="#F8F1E9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <pages:CategoriaImagemConverter
+                x:Key="CategoriaImagemConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20,18,20,30"
+            Spacing="16"
+            MaximumWidthRequest="560"
+            HorizontalOptions="Center">
+
+            <!-- Identidade visual -->
+            <Border
+                BackgroundColor="#241109"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="15">
+
+                <Grid ColumnDefinitions="52,*"
+                      ColumnSpacing="12">
+
+                    <Image
+                        Source="conexao4_logo_login.png"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        Aspect="AspectFit" />
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Spacing="4"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="Conexão 4"
+                            FontSize="23"
+                            FontAttributes="Bold"
+                            TextColor="White" />
+
+                        <Label
+                            Text="CAFÉ &amp; BISTRÔ"
+                            FontSize="11"
+                            CharacterSpacing="3"
+                            TextColor="#D8A064" />
+
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Fotografia do produto -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EAD9C7"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 22"
+                HeightRequest="245"
+                Padding="0">
+
+                <Image
+                    Source="{Binding Categoria, Converter={StaticResource CategoriaImagemConverter}}"
+                    Aspect="AspectFill"
+                    HeightRequest="245" />
+            </Border>
+
+            <!-- Categoria -->
+            <Label
+                x:Name="CategoriaLabel"
+                Text="Cafés"
+                FontSize="13"
+                FontAttributes="Bold"
+                TextColor="#B46A27" />
+
+            <!-- Nome do produto -->
+            <Label
+                x:Name="NomeLabel"
+                Text="Cappuccino Italiano"
+                FontSize="29"
+                FontAttributes="Bold"
+                TextColor="#321B10"
+                LineBreakMode="WordWrap" />
+
+            <!-- Descrição -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EAD9C7"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="18">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Sobre este produto"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#321B10" />
+
+                    <Label
+                        x:Name="DescricaoLabel"
+                        Text="Café especial preparado com carinho."
+                        FontSize="15"
+                        TextColor="#736257"
+                        LineBreakMode="WordWrap" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Preço -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EAD9C7"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="18">
+
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="10">
+
+                    <Label
+                        Text="Preço unitário"
+                        FontSize="15"
+                        TextColor="#736257"
+                        VerticalOptions="Center" />
+
+                    <Label
+                        Grid.Column="1"
+                        x:Name="PrecoLabel"
+                        Text="R$ 14,90"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="#C65A08"
+                        VerticalOptions="Center" />
+
+                </Grid>
+            </Border>
+
+            <!-- Controle de quantidade -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EAD9C7"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="18">
+
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="10">
+
+                    <Label
+                        Text="Quantidade"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="#321B10"
+                        VerticalOptions="Center" />
+
+                    <HorizontalStackLayout
+                        Grid.Column="1"
+                        Spacing="14"
+                        VerticalOptions="Center">
+
+                        <Button
+                            Text="−"
+                            FontSize="23"
+                            FontAttributes="Bold"
+                            BackgroundColor="#F8F1E9"
+                            TextColor="#74452B"
+                            CornerRadius="12"
+                            WidthRequest="45"
+                            HeightRequest="45"
+                            Clicked="Diminuir_Clicked" />
+
+                        <Label
+                            x:Name="QuantidadeLabel"
+                            Text="1"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="#321B10"
+                            VerticalOptions="Center"
+                            HorizontalTextAlignment="Center"
+                            MinimumWidthRequest="25" />
+
+                        <Button
+                            Text="+"
+                            FontSize="23"
+                            FontAttributes="Bold"
+                            BackgroundColor="#F8F1E9"
+                            TextColor="#74452B"
+                            CornerRadius="12"
+                            WidthRequest="45"
+                            HeightRequest="45"
+                            Clicked="Aumentar_Clicked" />
+
+                    </HorizontalStackLayout>
+
+                </Grid>
+            </Border>
+
+            <!-- Total da compra -->
+            <Border
+                BackgroundColor="#F1E2CF"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                Padding="18">
+
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="12">
+
+                    <Label
+                        Text="Resumo"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="#74452B"
+                        VerticalOptions="Center" />
+
+                    <Label
+                        Grid.Column="1"
+                        x:Name="TotalLabel"
+                        Text="Total: R$ 14,90"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="#321B10"
+                        HorizontalTextAlignment="End"
+                        VerticalOptions="Center" />
+
+                </Grid>
+            </Border>
+
+            <!-- Botão principal -->
+            <Button
+                Text="Adicionar ao carrinho"
+                BackgroundColor="#E87508"
+                TextColor="White"
+                FontSize="17"
+                FontAttributes="Bold"
+                HeightRequest="58"
+                CornerRadius="14"
+                Clicked="AdicionarCarrinho_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

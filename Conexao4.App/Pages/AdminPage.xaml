@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Conexao4.App.Pages.AdminPage"
+    Title="Painel Administrativo"
+    BackgroundColor="#F8F1E9">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="18,20,18,35"
+            Spacing="20"
+            MaximumWidthRequest="720"
+            HorizontalOptions="Fill">
+
+            <!-- Cabeçalho administrativo -->
+            <Border
+                BackgroundColor="#241109"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <Grid
+                    ColumnDefinitions="65,*"
+                    ColumnSpacing="14">
+
+                    <Image
+                        Source="conexao4_logo_login.png"
+                        WidthRequest="62"
+                        HeightRequest="62"
+                        Aspect="AspectFit"
+                        VerticalOptions="Center" />
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Spacing="5"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="Painel Administrativo"
+                            FontSize="23"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            LineBreakMode="WordWrap" />
+
+                        <Label
+                            Text="CONEXÃO 4 CAFÉ &amp; BISTRÔ"
+                            FontSize="11"
+                            CharacterSpacing="1"
+                            TextColor="#D8A064" />
+
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Boas-vindas -->
+            <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="Visão geral"
+                    FontSize="23"
+                    FontAttributes="Bold"
+                    TextColor="#321B10" />
+
+                <Label
+                    Text="Acompanhe as informações da cafeteria"
+                    FontSize="13"
+                    TextColor="#736257" />
+
+            </VerticalStackLayout>
+
+            <!-- Indicadores -->
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="12"
+                RowSpacing="12">
+
+                <!-- Produtos cadastrados -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="#EAD9C7"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            Text="Produtos"
+                            FontSize="14"
+                            TextColor="#736257" />
+
+                        <Label
+                            x:Name="TotalProdutosLabel"
+                            Text="0"
+                            FontSize="27"
+                            FontAttributes="Bold"
+                            TextColor="#321B10" />
+
+                        <Label
+                            Text="Cadastrados"
+                            FontSize="12"
+                            TextColor="#B46A27" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Pedidos registrados -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#EAD9C7"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            Text="Pedidos"
+                            FontSize="14"
+                            TextColor="#736257" />
+
+                        <Label
+                            x:Name="TotalPedidosLabel"
+                            Text="0"
+                            FontSize="27"
+                            FontAttributes="Bold"
+                            TextColor="#321B10" />
+
+                        <Label
+                            Text="Registrados"
+                            FontSize="12"
+                            TextColor="#B46A27" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Pedidos pendentes -->
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="#EAD9C7"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            Text="Pendentes"
+                            FontSize="14"
+                            TextColor="#736257" />
+
+                        <Label
+                            x:Name="PedidosPendentesLabel"
+                            Text="0"
+                            FontSize="27"
+                            FontAttributes="Bold"
+                            TextColor="#C65A08" />
+
+                        <Label
+                            Text="Aguardando preparo"
+                            FontSize="12"
+                            TextColor="#B46A27"
+                            LineBreakMode="WordWrap" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Valor total dos pedidos -->
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#EAD9C7"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="16">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Label
+                            Text="Valor registrado"
+                            FontSize="14"
+                            TextColor="#736257" />
+
+                        <Label
+                            x:Name="ValorPedidosLabel"
+                            Text="R$ 0,00"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="#321B10"
+                            LineBreakMode="WordWrap" />
+
+                        <Label
+                            Text="Pedidos simulados"
+                            FontSize="12"
+                            TextColor="#B46A27" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Menu administrativo -->
+            <VerticalStackLayout Spacing="12">
+
+                <Label
+                    Text="Acesso rápido"
+                    FontSize="21"
+                    FontAttributes="Bold"
+                    TextColor="#321B10" />
+
+                <Label
+                    Text="Escolha uma opção para gerenciar"
+                    FontSize="13"
+                    TextColor="#736257" />
+
+                <Button
+                    Text="Gerenciar Produtos"
+                    BackgroundColor="#74452B"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="56"
+                    Clicked="GerenciarProdutos_Clicked" />
+
+                <Button
+                    Text="Cadastrar Produto"
+                    BackgroundColor="#74452B"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="56"
+                    Clicked="CadastrarProduto_Clicked" />
+
+                <Button
+                    Text="Gerenciar Pedidos"
+                    BackgroundColor="#E87508"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="56"
+                    Clicked="GerenciarPedidos_Clicked" />
+
+                <Button
+                    Text="Sair do Painel"
+                    BackgroundColor="White"
+                    BorderColor="#C66A55"
+                    BorderWidth="1"
+                    TextColor="#B44837"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    CornerRadius="14"
+                    HeightRequest="52"
+                    Margin="0,8,0,0"
+                    Clicked="Sair_Clicked" />
+
+            </VerticalStackLayout>
+
+            <!-- Rodapé -->
+            <Label
+                Text="PAINEL ADMINISTRATIVO - CONEXÃO 4"
+                FontSize="10"
+                CharacterSpacing="1"
+                TextColor="#A68C79"
+                HorizontalTextAlignment="Center"
+                Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

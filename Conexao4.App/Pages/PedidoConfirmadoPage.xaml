@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Conexao4.App.Pages.PedidoConfirmadoPage"
+    Title="Pedido Confirmado"
+    BackgroundColor="#F8F1E9">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20,30"
+            Spacing="18"
+            MaximumWidthRequest="550"
+            HorizontalOptions="Fill">
+
+            <!-- Identidade da cafeteria -->
+            <Image
+                Source="conexao4_logo_login.png"
+                WidthRequest="75"
+                HeightRequest="75"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+
+            <!-- Símbolo de sucesso -->
+            <Border
+                BackgroundColor="#E4F5E9"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 55"
+                WidthRequest="105"
+                HeightRequest="105"
+                HorizontalOptions="Center"
+                Padding="12">
+
+                <Border
+                    BackgroundColor="#239B56"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 42"
+                    WidthRequest="80"
+                    HeightRequest="80"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Label
+                        Text="✓"
+                        FontSize="48"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+
+                </Border>
+            </Border>
+
+            <!-- Mensagem principal -->
+            <Label
+                Text="Pedido recebido!"
+                FontSize="29"
+                FontAttributes="Bold"
+                TextColor="#321B10"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Seu pedido foi registrado com sucesso e será preparado em breve."
+                FontSize="15"
+                TextColor="#736257"
+                HorizontalTextAlignment="Center"
+                LineBreakMode="WordWrap" />
+
+            <!-- Informações do pedido -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EAD9C7"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="Número do pedido"
+                        FontSize="14"
+                        TextColor="#736257"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        x:Name="NumeroPedidoLabel"
+                        Text="#0001"
+                        FontSize="34"
+                        FontAttributes="Bold"
+                        TextColor="#C65A08"
+                        HorizontalTextAlignment="Center" />
+
+                    <BoxView
+                        HeightRequest="1"
+                        Color="#EAD9C7"
+                        Margin="0,5" />
+
+                    <Label
+                        Text="Resumo do pedido"
+                        FontSize="19"
+                        FontAttributes="Bold"
+                        TextColor="#321B10" />
+
+                    <Label
+                        x:Name="PagamentoLabel"
+                        Text="Pagamento: Pix"
+                        FontSize="15"
+                        TextColor="#736257" />
+
+                    <Label
+                        x:Name="ModalidadeLabel"
+                        Text="Modalidade: Retirada"
+                        FontSize="15"
+                        TextColor="#736257" />
+
+                    <BoxView
+                        HeightRequest="1"
+                        Color="#EAD9C7" />
+
+                    <Border
+                        BackgroundColor="#F8F1E9"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="14">
+
+                        <Label
+                            x:Name="TotalPedidoLabel"
+                            Text="Total: R$ 0,00"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="#321B10"
+                            HorizontalTextAlignment="End" />
+
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Status do pedido -->
+            <Border
+                BackgroundColor="#FFF1D6"
+                Stroke="#EBCB8B"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14"
+                Padding="15">
+
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="12">
+
+                    <Ellipse
+                        Fill="#D89826"
+                        WidthRequest="12"
+                        HeightRequest="12"
+                        VerticalOptions="Center" />
+
+                    <Label
+                        Grid.Column="1"
+                        Text="Status: Pendente"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="#956012"
+                        VerticalOptions="Center" />
+
+                </Grid>
+            </Border>
+
+            <!-- Botão acompanhar pedido -->
+            <Button
+                Text="Acompanhar meu pedido"
+                BackgroundColor="#E87508"
+                TextColor="White"
+                FontSize="16"
+                FontAttributes="Bold"
+                HeightRequest="56"
+                CornerRadius="14"
+                Clicked="VerPedidos_Clicked" />
+
+            <!-- Botão voltar -->
+            <Button
+                Text="Voltar ao Cardápio"
+                BackgroundColor="White"
+                BorderColor="#D8A064"
+                BorderWidth="1"
+                TextColor="#74452B"
+                FontSize="15"
+                FontAttributes="Bold"
+                HeightRequest="52"
+                CornerRadius="14"
+                Clicked="VoltarCardapio_Clicked" />
+
+            <!-- Rodapé -->
+            <Label
+                Text="BOAS CONEXÕES, GRANDES MOMENTOS."
+                FontSize="10"
+                CharacterSpacing="2"
+                TextColor="#A68C79"
+                HorizontalTextAlignment="Center"
+                Margin="0,14,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

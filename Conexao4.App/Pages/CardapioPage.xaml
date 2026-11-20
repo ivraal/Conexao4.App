@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:Conexao4.App.Pages"
+    x:Class="Conexao4.App.Pages.CardapioPage"
+    Title="Cardápio"
+    BackgroundColor="#F8F1E9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <pages:CategoriaImagemConverter
+                x:Key="CategoriaImagemConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid
+        RowDefinitions="Auto,Auto,Auto,*"
+        Padding="16"
+        RowSpacing="12">
+
+        <!-- Cabeçalho -->
+        <Border
+            Grid.Row="0"
+            BackgroundColor="#241109"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 18"
+            Padding="14">
+
+            <Grid ColumnDefinitions="64,*"
+                  ColumnSpacing="12">
+
+                <Image
+                    Source="conexao4_logo_login.png"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    Aspect="AspectFit" />
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    VerticalOptions="Center"
+                    Spacing="4">
+
+                    <Label
+                        Text="Conexão 4"
+                        FontSize="25"
+                        FontAttributes="Bold"
+                        TextColor="White" />
+
+                    <Label
+                        Text="CAFÉ &amp; BISTRÔ"
+                        FontSize="11"
+                        CharacterSpacing="3"
+                        TextColor="#D8A064" />
+
+                    <Label
+                        Text="Nosso Cardápio"
+                        FontSize="13"
+                        TextColor="#F8F1E9" />
+
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Pesquisa -->
+        <SearchBar
+            Grid.Row="1"
+            x:Name="PesquisaBar"
+            Placeholder="Buscar produto..."
+            PlaceholderColor="#8B7465"
+            TextColor="#321B10"
+            BackgroundColor="White"
+            HeightRequest="50"
+            TextChanged="PesquisaBar_TextChanged" />
+
+        <!-- Categorias -->
+        <ScrollView
+            Grid.Row="2"
+            Orientation="Horizontal"
+            HorizontalScrollBarVisibility="Never">
+
+            <HorizontalStackLayout Spacing="8">
+
+                <Button
+                    x:Name="BtnTodos"
+                    Text="Todos"
+                    CommandParameter="Todos"
+                    Clicked="Categoria_Clicked"
+                    CornerRadius="18"
+                    HeightRequest="40"
+                    Padding="16,8" />
+
+                <Button
+                    x:Name="BtnCafes"
+                    Text="Cafés"
+                    CommandParameter="Cafés"
+                    Clicked="Categoria_Clicked"
+                    CornerRadius="18"
+                    HeightRequest="40"
+                    Padding="16,8" />
+
+                <Button
+                    x:Name="BtnBebidas"
+                    Text="Bebidas"
+                    CommandParameter="Bebidas"
+                    Clicked="Categoria_Clicked"
+                    CornerRadius="18"
+                    HeightRequest="40"
+                    Padding="16,8" />
+
+                <Button
+                    x:Name="BtnDoces"
+                    Text="Doces"
+                    CommandParameter="Doces"
+                    Clicked="Categoria_Clicked"
+                    CornerRadius="18"
+                    HeightRequest="40"
+                    Padding="16,8" />
+
+                <Button
+                    x:Name="BtnSalgados"
+                    Text="Salgados"
+                    CommandParameter="Salgados"
+                    Clicked="Categoria_Clicked"
+                    CornerRadius="18"
+                    HeightRequest="40"
+                    Padding="16,8" />
+
+                <Button
+                    x:Name="BtnLanches"
+                    Text="Lanches"
+                    CommandParameter="Lanches"
+                    Clicked="Categoria_Clicked"
+                    CornerRadius="18"
+                    HeightRequest="40"
+                    Padding="16,8" />
+
+                <Button
+                    x:Name="BtnEspeciais"
+                    Text="Especiais"
+                    CommandParameter="Especiais"
+                    Clicked="Categoria_Clicked"
+                    CornerRadius="18"
+                    HeightRequest="40"
+                    Padding="16,8" />
+
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Carrinho e produtos -->
+        <Grid
+            Grid.Row="3"
+            RowDefinitions="Auto,Auto,*"
+            RowSpacing="10">
+
+            <Button
+                Grid.Row="0"
+                Text="Ver meu carrinho"
+                BackgroundColor="#74452B"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontSize="15"
+                CornerRadius="14"
+                HeightRequest="52"
+                Clicked="AbrirCarrinho_Clicked" />
+
+            <Label
+                Grid.Row="1"
+                x:Name="ContadorLabel"
+                FontSize="13"
+                TextColor="#8B6B55" />
+
+            <CollectionView
+                Grid.Row="2"
+                x:Name="ListaProdutos"
+                SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label
+                        Text="Nenhum produto encontrado."
+                        TextColor="#74452B"
+                        FontSize="16"
+                        HorizontalTextAlignment="Center"
+                        Margin="10,30" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border
+                            BackgroundColor="White"
+                            Stroke="#EAD9C7"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 18"
+                            Padding="12"
+                            Margin="0,0,0,12">
+
+                            <Grid
+                                ColumnDefinitions="108,*"
+                                ColumnSpacing="12">
+
+                                <!-- Imagem do produto -->
+                                <Border
+                                    Grid.Column="0"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    HeightRequest="120"
+                                    WidthRequest="104"
+                                    VerticalOptions="Start">
+
+                                    <Image
+                                        Source="{Binding Categoria, Converter={StaticResource CategoriaImagemConverter}}"
+                                        Aspect="AspectFill" />
+
+                                </Border>
+
+                                <!-- Informações -->
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    Spacing="6">
+
+                                    <Label
+                                        Text="{Binding Nome}"
+                                        FontSize="17"
+                                        FontAttributes="Bold"
+                                        TextColor="#321B10"
+                                        MaxLines="2"
+                                        LineBreakMode="TailTruncation" />
+
+                                    <Label
+                                        Text="{Binding Categoria}"
+                                        FontSize="12"
+                                        TextColor="#B46A27" />
+
+                                    <Label
+                                        Text="{Binding Descricao}"
+                                        FontSize="12"
+                                        TextColor="#736257"
+                                        MaxLines="2"
+                                        LineBreakMode="TailTruncation" />
+
+                                    <Label
+                                        Text="{Binding Preco, StringFormat='R$ {0:F2}'}"
+                                        FontSize="19"
+                                        FontAttributes="Bold"
+                                        TextColor="#C65A08" />
+
+
+                                    <Button
+    Text="Adicionar"
+    BackgroundColor="#E87508"
+    TextColor="White"
+    FontAttributes="Bold"
+    FontSize="13"
+    CornerRadius="10"
+    WidthRequest="145"
+    HeightRequest="40"
+    HorizontalOptions="End"
+    Clicked="AdicionarCarrinho_Clicked"
+    CommandParameter="{Binding .}" />
+
+
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+    </Grid>
+</ContentPage>

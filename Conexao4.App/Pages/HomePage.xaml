@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Conexao4.App.Pages.HomePage"
+    Title="Início"
+    BackgroundColor="#F8F1E9">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="18,20,18,35"
+            Spacing="20"
+            MaximumWidthRequest="680"
+            HorizontalOptions="Fill">
+
+            <!-- Identidade da cafeteria -->
+            <Border
+                BackgroundColor="#241109"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Image
+                        Source="conexao4_logo_login.png"
+                        WidthRequest="95"
+                        HeightRequest="95"
+                        Aspect="AspectFit"
+                        HorizontalOptions="Center" />
+
+                    <Label
+                        Text="Conexão 4"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="CAFÉ &amp; BISTRÔ"
+                        FontSize="12"
+                        CharacterSpacing="3"
+                        TextColor="#D8A064"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="Boas conexões, grandes momentos."
+                        FontSize="14"
+                        TextColor="#F8F1E9"
+                        HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Boas-vindas -->
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                    Text="Bem-vindo à nossa cafeteria!"
+                    FontSize="23"
+                    FontAttributes="Bold"
+                    TextColor="#321B10" />
+
+                <Label
+                    Text="Encontre o sabor perfeito para cada momento."
+                    FontSize="14"
+                    TextColor="#736257" />
+
+            </VerticalStackLayout>
+
+            <!-- Destaque principal -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EAD9C7"
+                StrokeShape="RoundRectangle 18"
+                Padding="12">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Image
+                        Source="foto_cafes.png"
+                        HeightRequest="210"
+                        Aspect="AspectFill" />
+
+                    <Label
+                        Text="Cafés especiais"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        TextColor="#321B10" />
+
+                    <Label
+                        Text="Descubra nossos cafés preparados para tornar seu dia ainda melhor."
+                        FontSize="14"
+                        TextColor="#736257" />
+
+                    <Button
+                        Text="Explorar Cardápio"
+                        BackgroundColor="#E87508"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        HeightRequest="52"
+                        CornerRadius="12"
+                        Clicked="AbrirCardapio_Clicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Categorias em destaque -->
+            <Label
+                Text="Explore nossos sabores"
+                FontSize="21"
+                FontAttributes="Bold"
+                TextColor="#321B10" />
+
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="12"
+                RowSpacing="12">
+
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="#EAD9C7"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="10">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="foto_cafes.png"
+                            HeightRequest="120"
+                            Aspect="AspectFill" />
+
+                        <Label
+                            Text="Cafés"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#321B10"
+                            HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#EAD9C7"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="10">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="foto_bebidas.png"
+                            HeightRequest="120"
+                            Aspect="AspectFill" />
+
+                        <Label
+                            Text="Bebidas geladas"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#321B10"
+                            HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="#EAD9C7"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="10">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="foto_doces.png"
+                            HeightRequest="120"
+                            Aspect="AspectFill" />
+
+                        <Label
+                            Text="Doces"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#321B10"
+                            HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#EAD9C7"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="10">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="foto_salgados.png"
+                            HeightRequest="120"
+                            Aspect="AspectFill" />
+
+                        <Label
+                            Text="Salgados"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#321B10"
+                            HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <Label
+                Text="BOAS CONEXÕES, GRANDES MOMENTOS."
+                FontSize="10"
+                CharacterSpacing="1"
+                TextColor="#A68C79"
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

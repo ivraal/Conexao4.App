@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Conexao4.App/Conexao4.App.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

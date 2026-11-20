@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Conexao4.App.Pages.CadastrarProdutoPage"
+    Title="Cadastrar Produto"
+    BackgroundColor="#F8F1E9">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="18,20,18,35"
+            Spacing="18"
+            MaximumWidthRequest="680"
+            HorizontalOptions="Fill">
+
+            <!-- Cabeçalho -->
+            <Border
+                BackgroundColor="#241109"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <Grid
+                    ColumnDefinitions="65,*"
+                    ColumnSpacing="14">
+
+                    <Image
+                        Source="conexao4_logo_login.png"
+                        WidthRequest="62"
+                        HeightRequest="62"
+                        Aspect="AspectFit"
+                        VerticalOptions="Center" />
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Spacing="5"
+                        VerticalOptions="Center">
+
+                        <Label
+                            x:Name="TituloFormularioLabel"
+                            Text="Cadastrar Produto"
+                            FontSize="23"
+                            FontAttributes="Bold"
+                            TextColor="White" />
+
+                        <Label
+                            Text="CONEXÃO 4 CAFÉ &amp; BISTRÔ"
+                            FontSize="11"
+                            CharacterSpacing="1"
+                            TextColor="#D8A064" />
+
+                    </VerticalStackLayout>
+
+                </Grid>
+            </Border>
+
+            <!-- Introdução -->
+            <VerticalStackLayout Spacing="6">
+
+                <Label
+                    Text="Informações do produto"
+                    FontSize="23"
+                    FontAttributes="Bold"
+                    TextColor="#321B10" />
+
+                <Label
+                    x:Name="SubtituloFormularioLabel"
+                    Text="Preencha os dados para adicionar um novo produto."
+                    FontSize="13"
+                    TextColor="#736257"
+                    LineBreakMode="WordWrap" />
+
+            </VerticalStackLayout>
+
+            <!-- Formulário -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EAD9C7"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 20"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="18">
+
+                    <!-- Nome do produto -->
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Nome do produto"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#321B10" />
+
+                        <Border
+                            BackgroundColor="#FAF6F1"
+                            Stroke="#EAD9C7"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,0">
+
+                            <Entry
+                                x:Name="NomeEntry"
+                                Placeholder="Ex.: Cappuccino Italiano"
+                                PlaceholderColor="#A68C79"
+                                TextColor="#321B10"
+                                BackgroundColor="Transparent"
+                                FontSize="15"
+                                HeightRequest="50" />
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- Categoria -->
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Categoria"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#321B10" />
+
+                        <Border
+                            BackgroundColor="#FAF6F1"
+                            Stroke="#EAD9C7"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,0">
+
+                            <Picker
+                                x:Name="CategoriaPicker"
+                                Title="Selecione uma categoria"
+                                TitleColor="#A68C79"
+                                TextColor="#321B10"
+                                BackgroundColor="Transparent"
+                                FontSize="15"
+                                HeightRequest="50">
+
+                                <Picker.Items>
+                                    <x:String>Cafés</x:String>
+                                    <x:String>Bebidas geladas</x:String>
+                                    <x:String>Lanches</x:String>
+                                    <x:String>Doces</x:String>
+                                    <x:String>Salgados</x:String>
+                                    <x:String>Especiais</x:String>
+                                    <x:String>Outros</x:String>
+                                </Picker.Items>
+
+                            </Picker>
+
+                        </Border>
+
+                        <Label
+                            Text="Escolha a categoria que melhor representa o produto."
+                            FontSize="12"
+                            TextColor="#94745E" />
+
+                    </VerticalStackLayout>
+
+                    <!-- Preço -->
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Preço do produto (R$)"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#321B10" />
+
+                        <Border
+                            BackgroundColor="#FAF6F1"
+                            Stroke="#EAD9C7"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,0">
+
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="12">
+
+                                <Label
+                                    Text="R$"
+                                    FontSize="17"
+                                    FontAttributes="Bold"
+                                    TextColor="#C65A08"
+                                    VerticalOptions="Center" />
+
+                                <Entry
+                                    Grid.Column="1"
+                                    x:Name="PrecoEntry"
+                                    Placeholder="14,90"
+                                    PlaceholderColor="#A68C79"
+                                    Keyboard="Numeric"
+                                    TextColor="#321B10"
+                                    BackgroundColor="Transparent"
+                                    FontSize="16"
+                                    HeightRequest="50" />
+
+                            </Grid>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- Descrição -->
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Descrição"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#321B10" />
+
+                        <Border
+                            BackgroundColor="#FAF6F1"
+                            Stroke="#EAD9C7"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12">
+
+                            <Editor
+                                x:Name="DescricaoEditor"
+                                Placeholder="Descreva os ingredientes e as características do produto..."
+                                PlaceholderColor="#A68C79"
+                                TextColor="#321B10"
+                                BackgroundColor="Transparent"
+                                FontSize="14"
+                                AutoSize="TextChanges"
+                                MinimumHeightRequest="115" />
+
+                        </Border>
+
+                        <Label
+                            Text="Uma boa descrição ajuda o cliente a escolher."
+                            FontSize="12"
+                            TextColor="#94745E" />
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botões -->
+            <VerticalStackLayout Spacing="12">
+
+                <Button
+                    Text="Salvar Produto"
+                    BackgroundColor="#E87508"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="17"
+                    CornerRadius="14"
+                    HeightRequest="56"
+                    Clicked="SalvarProduto_Clicked" />
+
+                <Button
+                    Text="Cancelar"
+                    BackgroundColor="White"
+                    BorderColor="#D8A064"
+                    BorderWidth="1"
+                    TextColor="#74452B"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    CornerRadius="14"
+                    HeightRequest="52"
+                    Clicked="Cancelar_Clicked" />
+
+            </VerticalStackLayout>
+
+            <!-- Rodapé -->
+            <Label
+                Text="BOAS CONEXÕES, GRANDES MOMENTOS."
+                FontSize="10"
+                CharacterSpacing="1"
+                TextColor="#A68C79"
+                HorizontalTextAlignment="Center"
+                Margin="0,12,0,0" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+</ContentPage>
