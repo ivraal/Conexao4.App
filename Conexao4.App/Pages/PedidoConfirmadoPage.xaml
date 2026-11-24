@@ -155,6 +155,7 @@
 
                     <Label
                         Grid.Column="1"
+                        x:Name="StatusLabel"
                         Text="Status: Pendente"
                         FontSize="15"
                         FontAttributes="Bold"

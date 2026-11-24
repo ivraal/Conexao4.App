@@ -97,7 +97,7 @@
                         <RadioButton
                             Content="Cartão de Crédito"
                             GroupName="Pagamento"
-                            Value="Crédito"
+                            Value="Credito"
                             TextColor="#321B10"
                             CheckedChanged="Pagamento_Changed" />
 
@@ -108,7 +108,7 @@
                         <RadioButton
                             Content="Cartão de Débito"
                             GroupName="Pagamento"
-                            Value="Débito"
+                            Value="Debito"
                             TextColor="#321B10"
                             CheckedChanged="Pagamento_Changed" />
 
@@ -208,6 +208,7 @@
                                 TextColor="#321B10"
                                 BackgroundColor="Transparent"
                                 AutoSize="TextChanges"
+                                MaxLength="500"
                                 MinimumHeightRequest="85" />
 
                         </Border>
@@ -273,6 +274,7 @@
             HorizontalOptions="Fill">
 
             <Button
+                x:Name="ConfirmarButton"
                 Text="Confirmar Pedido"
                 BackgroundColor="#E87508"
                 TextColor="White"

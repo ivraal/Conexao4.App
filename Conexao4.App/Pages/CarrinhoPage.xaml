@@ -85,6 +85,16 @@
                             TextColor="#736257"
                             HorizontalTextAlignment="Center" />
 
+                        <Button
+                            Text="Ver cardápio"
+                            BackgroundColor="#E87508"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            HeightRequest="48"
+                            Margin="0,8,0,0"
+                            Clicked="VerCardapio_Clicked" />
+
                     </VerticalStackLayout>
                 </CollectionView.EmptyView>
 
@@ -116,9 +126,14 @@
         WidthRequest="80"
         HeightRequest="90">
 
-                                        <Image
-            Source="{Binding Categoria, Converter={StaticResource CategoriaImagemConverter}}"
-            Aspect="AspectFill" />
+                                                        <Grid>
+                                            <Image
+                                                Source="{Binding Produto.Categoria, Converter={StaticResource CategoriaImagemConverter}}"
+                                                Aspect="AspectFill" />
+                                            <Image
+                                                Source="{Binding Produto.UrlImagem}"
+                                                Aspect="AspectFill" />
+                                        </Grid>
 
                                     </Border>
 
@@ -128,7 +143,7 @@
         Spacing="6">
 
                                         <Label
-            Text="{Binding Nome}"
+            Text="{Binding NomeProduto}"
             FontSize="17"
             FontAttributes="Bold"
             TextColor="#321B10"
@@ -140,7 +155,7 @@
             TextColor="#736257" />
 
                                         <Label
-            Text="{Binding PrecoFormatado}"
+            Text="{Binding PrecoUnitarioFormatado}"
             FontSize="16"
             FontAttributes="Bold"
             TextColor="#C65A08" />
@@ -160,7 +175,7 @@
         HeightRequest="38"
         Padding="10,6"
         VerticalOptions="Start"
-        CommandParameter="{Binding Nome}"
+        CommandParameter="{Binding .}"
         Clicked="Remover_Clicked" />
 
                                 </Grid>
@@ -189,7 +204,7 @@
                                             CornerRadius="10"
                                             BackgroundColor="#F8F1E9"
                                             TextColor="#74452B"
-                                            CommandParameter="{Binding Nome}"
+                                            CommandParameter="{Binding .}"
                                             Clicked="Diminuir_Clicked" />
 
                                         <Label
@@ -210,7 +225,7 @@
                                             CornerRadius="10"
                                             BackgroundColor="#F8F1E9"
                                             TextColor="#74452B"
-                                            CommandParameter="{Binding Nome}"
+                                            CommandParameter="{Binding .}"
                                             Clicked="Aumentar_Clicked" />
 
                                     </HorizontalStackLayout>
@@ -244,9 +259,17 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
+            <ActivityIndicator
+                Grid.Row="1"
+                x:Name="CarregandoIndicator"
+                Color="#E87508"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+
             <!-- Resumo do pedido -->
             <Border
                 Grid.Row="2"
+                x:Name="ResumoBorder"
                 BackgroundColor="White"
                 Stroke="#EAD9C7"
                 StrokeThickness="1"
@@ -274,6 +297,7 @@
                         HorizontalTextAlignment="End" />
 
                     <Button
+                        x:Name="FinalizarButton"
                         Text="Finalizar Pedido"
                         BackgroundColor="#E87508"
                         TextColor="White"

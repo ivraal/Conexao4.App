@@ -1,39 +1,38 @@
-
-using System;
-using System.Globalization;
-
 namespace Conexao4.App.Pages;
 
+// Mostra o pedido que o back devolveu no finalizar-carrinho (não chama a API de novo)
 public partial class PedidoConfirmadoPage : ContentPage
 {
-    public PedidoConfirmadoPage(
-        string numeroPedido,
-        string pagamento,
-        string modalidade,
-        decimal total)
+    private readonly PedidoDto _pedido;
+
+    public PedidoConfirmadoPage(PedidoDto pedido)
     {
         InitializeComponent();
 
-        NumeroPedidoLabel.Text = $"#{numeroPedido}";
-        PagamentoLabel.Text = $"Pagamento: {pagamento}";
-        ModalidadeLabel.Text = $"Modalidade: {modalidade}";
+        _pedido = pedido;
 
-        TotalPedidoLabel.Text = "Total: " +
-            total.ToString("C", new CultureInfo("pt-BR"));
+        NumeroPedidoLabel.Text = $"#{pedido.Id}";
+        PagamentoLabel.Text = $"Pagamento: {pedido.FormaPagamento.Texto()}";
+        ModalidadeLabel.Text = $"Modalidade: {pedido.TipoPedido.Texto()}";
+        TotalPedidoLabel.Text = $"Total: {pedido.TotalFormatado}";
+        StatusLabel.Text = $"Status: {pedido.StatusTexto}";
     }
 
-
-    private async void VerPedidos_Clicked(
-        object? sender, EventArgs e)
+    // Volta a aba do carrinho para o início antes de trocar de aba,
+    // pra essa tela não ficar empilhada lá
+    private async Task IrParaAsync(string rota)
     {
-        await Navigation.PushAsync(
-            new MeusPedidosPage());
+        await Navigation.PopToRootAsync(false);
+        await Shell.Current.GoToAsync(rota);
     }
 
-
-    private async void VoltarCardapio_Clicked(
-        object? sender, EventArgs e)
+    private async void VerPedidos_Clicked(object? sender, EventArgs e)
     {
-        await Navigation.PopToRootAsync();
+        await IrParaAsync("//cliente/pedidos/meuspedidos");
+    }
+
+    private async void VoltarCardapio_Clicked(object? sender, EventArgs e)
+    {
+        await IrParaAsync("//cliente/cardapio/cardapiopagina");
     }
 }

@@ -1,111 +1,119 @@
-
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using Conexao4.App.Models;
-using Conexao4.App.Services;
-
 namespace Conexao4.App.Pages;
 
+// O carrinho fica salvo no back (itens sem pedido, ligados ao usuário logado).
+// Por isso ele continua lá se o app fechar, e é o mesmo carrinho que o site mostra.
 public partial class CarrinhoPage : ContentPage
 {
+    private List<ItemPedidoDto> _itens = new();
 
-    private readonly List<Produto> _produtos;
+    // Evita dois cliques seguidos mandando duas requisições ao mesmo tempo
+    private bool _ocupado;
 
-    // Construtor utilizado pela aba Carrinho
-    public CarrinhoPage() : this(CarrinhoService.Produtos)
-    {
-    }
-
-    // Construtor original, mantido
-    public CarrinhoPage(List<Produto> produtos)
+    public CarrinhoPage()
     {
         InitializeComponent();
-        _produtos = produtos;
-        AtualizarCarrinho();
     }
 
-    // Atualiza os produtos sempre que entrar na tela
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        AtualizarCarrinho();
+        await CarregarAsync(mostrarIndicador: _itens.Count == 0);
     }
-    
 
-    private void AtualizarCarrinho()
+    // GET /api/app/item-pedido
+    private async Task CarregarAsync(bool mostrarIndicador = false)
     {
-        var itens = _produtos
-            .GroupBy(p => p.Nome)
-.Select(grupo => new
-{
-    Nome = grupo.Key,
-    Categoria = grupo.First().Categoria,
-    Preco = grupo.First().Preco,
-    Quantidade = grupo.Count(),
-    Subtotal = grupo.Sum(p => p.Preco),
-                PrecoFormatado = grupo.First().Preco.ToString(
-                    "C", new CultureInfo("pt-BR")),
-                SubtotalFormatado = grupo.Sum(p => p.Preco).ToString(
-                    "C", new CultureInfo("pt-BR"))
-            })
-            .ToList();
+        CarregandoIndicator.IsRunning = mostrarIndicador;
+        CarregandoIndicator.IsVisible = mostrarIndicador;
 
+        try
+        {
+            var resultado = await ServiceHelper.Api.GetAsync<ListResult<ItemPedidoDto>>("/api/app/item-pedido");
+            _itens = resultado.Items;
+        }
+        catch (Exception ex)
+        {
+            await ServiceHelper.MostrarErroAsync(ex);
+        }
+        finally
+        {
+            CarregandoIndicator.IsRunning = false;
+            CarregandoIndicator.IsVisible = false;
+        }
+
+        AtualizarTela();
+    }
+
+    private void AtualizarTela()
+    {
         ListaCarrinho.ItemsSource = null;
-        ListaCarrinho.ItemsSource = itens;
+        ListaCarrinho.ItemsSource = _itens;
 
-        decimal total = _produtos.Sum(p => p.Preco);
+        decimal total = _itens.Sum(i => i.Subtotal);
+        TotalLabel.Text = $"Total: {Formato.Dinheiro(total)}";
 
-        TotalLabel.Text = $"Total: {total.ToString(
-            "C", new CultureInfo("pt-BR"))}";
+        ResumoBorder.IsVisible = _itens.Count > 0;
     }
 
-    private void Aumentar_Clicked(object? sender, EventArgs e)
+    // Roda uma ação na API e recarrega o carrinho em seguida
+    private async Task ExecutarAsync(Func<Task> acao)
     {
-        if (sender is Button botao &&
-            botao.CommandParameter is string nome)
-        {
-            var produto = _produtos.FirstOrDefault(
-                p => p.Nome == nome);
+        if (_ocupado)
+            return;
 
-            if (produto != null)
-            {
-                _produtos.Add(produto);
-                AtualizarCarrinho();
-            }
+        _ocupado = true;
+        try
+        {
+            await acao();
+            await CarregarAsync();
+        }
+        catch (Exception ex)
+        {
+            await ServiceHelper.MostrarErroAsync(ex);
+        }
+        finally
+        {
+            _ocupado = false;
         }
     }
 
-    private void Diminuir_Clicked(object? sender, EventArgs e)
-    {
-        if (sender is Button botao &&
-            botao.CommandParameter is string nome)
-        {
-            var produto = _produtos.FirstOrDefault(
-                p => p.Nome == nome);
+    // POST /api/app/item-pedido/{id}/alterar-quantidade?quantidade=N
+    private Task AlterarQuantidadeAsync(ItemPedidoDto item, int quantidade) =>
+        ServiceHelper.Api.PostAsync<ItemPedidoDto>(
+            $"/api/app/item-pedido/{item.Id}/alterar-quantidade?quantidade={quantidade}");
 
-            if (produto != null)
-            {
-                _produtos.Remove(produto);
-                AtualizarCarrinho();
-            }
-        }
+    // DELETE /api/app/item-pedido/{id}
+    private Task RemoverAsync(ItemPedidoDto item) =>
+        ServiceHelper.Api.DeleteAsync($"/api/app/item-pedido/{item.Id}");
+
+    private async void Aumentar_Clicked(object? sender, EventArgs e)
+    {
+        if (sender is Button { CommandParameter: ItemPedidoDto item })
+            await ExecutarAsync(() => AlterarQuantidadeAsync(item, item.Quantidade + 1));
     }
 
-    private void Remover_Clicked(object? sender, EventArgs e)
+    private async void Diminuir_Clicked(object? sender, EventArgs e)
     {
-        if (sender is Button botao &&
-            botao.CommandParameter is string nome)
-        {
-            _produtos.RemoveAll(p => p.Nome == nome);
-            AtualizarCarrinho();
-        }
+        if (sender is not Button { CommandParameter: ItemPedidoDto item })
+            return;
+
+        // O back aceita no mínimo 1; abaixo disso o item sai do carrinho
+        if (item.Quantidade > 1)
+            await ExecutarAsync(() => AlterarQuantidadeAsync(item, item.Quantidade - 1));
+        else
+            await ExecutarAsync(() => RemoverAsync(item));
     }
 
+    private async void Remover_Clicked(object? sender, EventArgs e)
+    {
+        if (sender is Button { CommandParameter: ItemPedidoDto item })
+            await ExecutarAsync(() => RemoverAsync(item));
+    }
+
+    // POST /api/app/item-pedido/limpar-carrinho
     private async void Esvaziar_Clicked(object? sender, EventArgs e)
     {
-        if (_produtos.Count == 0)
+        if (_itens.Count == 0)
             return;
 
         bool confirmar = await DisplayAlertAsync(
@@ -115,27 +123,22 @@ public partial class CarrinhoPage : ContentPage
             "Não");
 
         if (confirmar)
-        {
-            _produtos.Clear();
-            AtualizarCarrinho();
-        }
+            await ExecutarAsync(() => ServiceHelper.Api.PostAsync("/api/app/item-pedido/limpar-carrinho"));
     }
 
-
-    private async void Finalizar_Clicked(
-        object? sender, EventArgs e)
+    private async void Finalizar_Clicked(object? sender, EventArgs e)
     {
-        if (_produtos.Count == 0)
+        if (_itens.Count == 0)
         {
-            await DisplayAlertAsync(
-                "Carrinho vazio",
-                "Adicione produtos antes de finalizar.",
-                "OK");
+            await DisplayAlertAsync("Carrinho vazio", "Adicione produtos antes de finalizar.", "OK");
             return;
         }
 
-        await Navigation.PushAsync(
-            new CheckoutPage(_produtos));
+        await Navigation.PushAsync(new CheckoutPage(_itens));
     }
 
+    private async void VerCardapio_Clicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//cliente/cardapio/cardapiopagina");
+    }
 }
