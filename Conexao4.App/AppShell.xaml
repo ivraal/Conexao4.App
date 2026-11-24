@@ -3,9 +3,18 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:pages="clr-namespace:Conexao4.App.Pages"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     x:Class="Conexao4.App.AppShell"
     Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="#241109"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
     Title="Conexão 4 Café">
+
+    <!-- Barra de status marrom com ícones claros (combina com a barra de título) -->
+    <Shell.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="#241109" StatusBarStyle="LightContent" />
+    </Shell.Behaviors>
 
     <!-- Abertura: verifica se já existe sessão salva -->
     <ShellContent
