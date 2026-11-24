@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Conexao4.App.Pages.DetalhePedidoPage"
+    Title="Detalhe do Pedido"
+    BackgroundColor="#F8F1E9">
+
+    <Grid>
+
+        <RefreshView
+            x:Name="AtualizarView"
+            RefreshColor="#E87508"
+            Refreshing="AtualizarView_Refreshing">
+
+            <ScrollView>
+                <VerticalStackLayout
+                    x:Name="ConteudoStack"
+                    Padding="16"
+                    Spacing="14"
+                    MaximumWidthRequest="700"
+                    IsVisible="False">
+
+                    <!-- Cabeçalho: número, data e status -->
+                    <Border
+                        BackgroundColor="#241109"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="18">
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                            <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                                <Label
+                                    x:Name="NumeroLabel"
+                                    FontSize="26"
+                                    FontAttributes="Bold"
+                                    TextColor="White" />
+                                <Label
+                                    x:Name="DataLabel"
+                                    FontSize="13"
+                                    TextColor="#D8A064" />
+                            </VerticalStackLayout>
+
+                            <Border
+                                Grid.Column="1"
+                                x:Name="StatusBorder"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12,7"
+                                VerticalOptions="Center">
+                                <Label
+                                    x:Name="StatusLabel"
+                                    FontSize="12"
+                                    FontAttributes="Bold" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Andamento -->
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#EAD9C7"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="18">
+
+                        <VerticalStackLayout Spacing="12">
+                            <Label
+                                Text="Andamento"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#321B10" />
+
+                            <!-- Preenchido no código (uma linha por etapa) -->
+                            <VerticalStackLayout x:Name="LinhaTempoStack" Spacing="0" />
+
+                            <Border
+                                x:Name="CanceladoBorder"
+                                BackgroundColor="#FDECEC"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="12"
+                                IsVisible="False">
+                                <Label
+                                    Text="Este pedido foi cancelado."
+                                    FontSize="14"
+                                    FontAttributes="Bold"
+                                    TextColor="#B3261E" />
+                            </Border>
+
+                            <Label
+                                x:Name="AtualizacaoLabel"
+                                Text="Atualiza sozinho a cada 15 segundos"
+                                FontSize="11"
+                                TextColor="#9C8B7F" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Itens -->
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#EAD9C7"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="18">
+
+                        <VerticalStackLayout Spacing="12">
+                            <Label
+                                Text="Itens"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#321B10" />
+
+                            <VerticalStackLayout x:Name="ItensStack" Spacing="10">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                            <VerticalStackLayout Spacing="2">
+                                                <Label
+                                                    FontSize="15"
+                                                    FontAttributes="Bold"
+                                                    TextColor="#321B10">
+                                                    <Label.FormattedText>
+                                                        <FormattedString>
+                                                            <Span Text="{Binding Quantidade, StringFormat='{0}x'}" />
+                                                            <Span Text=" " />
+                                                            <Span Text="{Binding NomeProduto}" />
+                                                        </FormattedString>
+                                                    </Label.FormattedText>
+                                                </Label>
+                                                <Label
+                                                    Text="{Binding PrecoUnitarioFormatado, StringFormat='{0} cada'}"
+                                                    FontSize="12"
+                                                    TextColor="#736257" />
+                                            </VerticalStackLayout>
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="{Binding SubtotalFormatado}"
+                                                FontSize="15"
+                                                FontAttributes="Bold"
+                                                TextColor="#74452B"
+                                                VerticalOptions="Center" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+
+                            <BoxView HeightRequest="1" Color="#EAD9C7" />
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label
+                                    Text="Total"
+                                    FontSize="16"
+                                    TextColor="#736257"
+                                    VerticalOptions="Center" />
+                                <Label
+                                    Grid.Column="1"
+                                    x:Name="TotalLabel"
+                                    FontSize="22"
+                                    FontAttributes="Bold"
+                                    TextColor="#C65A08" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Informações -->
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#EAD9C7"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="18">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label
+                                Text="Informações"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="#321B10" />
+                            <Label x:Name="PagamentoLabel" FontSize="14" TextColor="#5B4636" />
+                            <Label x:Name="ModalidadeLabel" FontSize="14" TextColor="#5B4636" />
+                            <Label x:Name="ObservacaoLabel" FontSize="14" TextColor="#5B4636" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Só aparece enquanto o pedido estiver Pendente -->
+                    <Button
+                        x:Name="CancelarButton"
+                        Text="Cancelar pedido"
+                        BackgroundColor="#FDECEC"
+                        TextColor="#B3261E"
+                        BorderColor="#E8A39E"
+                        BorderWidth="1"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="14"
+                        IsVisible="False"
+                        Clicked="Cancelar_Clicked" />
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+
+        <ActivityIndicator
+            x:Name="CarregandoIndicator"
+            Color="#E87508"
+            IsRunning="True"
+            VerticalOptions="Center"
+            HorizontalOptions="Center" />
+
+    </Grid>
+</ContentPage>

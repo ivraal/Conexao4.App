@@ -26,9 +26,11 @@ public partial class PedidoConfirmadoPage : ContentPage
         await Shell.Current.GoToAsync(rota);
     }
 
+    // Abre o acompanhamento do pedido no lugar desta tela
     private async void VerPedidos_Clicked(object? sender, EventArgs e)
     {
-        await IrParaAsync("//cliente/pedidos/meuspedidos");
+        await Navigation.PushAsync(new DetalhePedidoPage(_pedido.Id));
+        Navigation.RemovePage(this);
     }
 
     private async void VoltarCardapio_Clicked(object? sender, EventArgs e)

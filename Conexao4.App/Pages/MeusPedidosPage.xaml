@@ -54,9 +54,14 @@
                 </Grid>
             </Border>
 
-            <!-- Lista de pedidos -->
-            <CollectionView
+            <!-- Lista de pedidos (puxar pra baixo atualiza) -->
+            <RefreshView
                 Grid.Row="1"
+                x:Name="AtualizarView"
+                RefreshColor="#E87508"
+                Refreshing="AtualizarView_Refreshing">
+
+            <CollectionView
                 x:Name="ListaPedidos"
                 SelectionMode="None">
 
@@ -75,7 +80,8 @@
                             HorizontalOptions="Center" />
 
                         <Label
-                            Text="Nenhum pedido encontrado"
+                            x:Name="VazioLabel"
+                            Text="Você ainda não fez pedidos"
                             FontSize="20"
                             FontAttributes="Bold"
                             TextColor="#321B10"
@@ -103,6 +109,10 @@
                             Padding="18"
                             Margin="0,0,0,14">
 
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="Pedido_Tapped" />
+                            </Border.GestureRecognizers>
+
                             <VerticalStackLayout Spacing="14">
 
                                 <!-- Número e status -->
@@ -120,7 +130,7 @@
                                             TextColor="#736257" />
 
                                         <Label
-                                            Text="{Binding NumeroFormatado}"
+                                            Text="{Binding Id, StringFormat='#{0}'}"
                                             FontSize="23"
                                             FontAttributes="Bold"
                                             TextColor="#321B10" />
@@ -137,7 +147,7 @@
                                         VerticalOptions="Center">
 
                                         <Label
-                                            Text="{Binding Status}"
+                                            Text="{Binding StatusTexto}"
                                             FontSize="12"
                                             FontAttributes="Bold"
                                             TextColor="{Binding CorTextoStatus}"
@@ -162,10 +172,15 @@
                                             TextColor="#736257" />
 
                                         <Label
-                                            Text="{Binding DataFormatada}"
+                                            Text="{Binding DataTexto}"
                                             FontSize="14"
                                             FontAttributes="Bold"
                                             TextColor="#74452B" />
+
+                                        <Label
+                                            Text="{Binding QuantidadeItens, StringFormat='{0} item(ns)'}"
+                                            FontSize="13"
+                                            TextColor="#736257" />
 
                                     </VerticalStackLayout>
                                 </Border>
@@ -214,6 +229,14 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+            </RefreshView>
+
+            <ActivityIndicator
+                Grid.Row="1"
+                x:Name="CarregandoIndicator"
+                Color="#E87508"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
 
         </Grid>
     </Grid>

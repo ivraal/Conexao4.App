@@ -1,68 +1,61 @@
-
-using System;
-using System.Collections.Generic;
-using Microsoft.Maui.Graphics;
-using Conexao4.App.Services;
-
 namespace Conexao4.App.Pages;
 
 public partial class MeusPedidosPage : ContentPage
 {
+    private bool _carregouUmaVez;
+
     public MeusPedidosPage()
     {
         InitializeComponent();
-
-        ListaPedidos.ItemsSource = PedidoService.ObterPedidos();
     }
 
-    private async void VerDetalhes_Clicked(
-        object? sender, EventArgs e)
+    // Recarrega sempre que a aba aparece (o status pode ter mudado pelo admin)
+    protected override async void OnAppearing()
     {
-        if (sender is Button botao &&
-            botao.CommandParameter is PedidoSimulado pedido)
+        base.OnAppearing();
+        await CarregarAsync(mostrarIndicador: !_carregouUmaVez);
+    }
+
+    private async void AtualizarView_Refreshing(object? sender, EventArgs e)
+    {
+        await CarregarAsync(mostrarIndicador: false);
+        AtualizarView.IsRefreshing = false;
+    }
+
+    // GET /api/app/pedido/meus-pedidos (já vem do mais novo pro mais antigo)
+    private async Task CarregarAsync(bool mostrarIndicador)
+    {
+        CarregandoIndicator.IsRunning = mostrarIndicador;
+        CarregandoIndicator.IsVisible = mostrarIndicador;
+
+        try
         {
-            await DisplayAlertAsync(
-                $"Pedido #{pedido.Numero}",
-                $"Status: {pedido.Status}\n" +
-                $"Total: {pedido.TotalFormatado}",
-                "OK");
+            var pedidos = await ServiceHelper.Api.GetAsync<List<PedidoDto>>("/api/app/pedido/meus-pedidos");
+            ListaPedidos.ItemsSource = pedidos;
+            VazioLabel.Text = "Você ainda não fez pedidos";
+            _carregouUmaVez = true;
+        }
+        catch (Exception ex)
+        {
+            VazioLabel.Text = "Não foi possível carregar seus pedidos";
+            await ServiceHelper.MostrarErroAsync(ex);
+        }
+        finally
+        {
+            CarregandoIndicator.IsRunning = false;
+            CarregandoIndicator.IsVisible = false;
         }
     }
-}
 
-public class PedidoSimulado
-{
-    public string Numero { get; set; } = "";
-
-    public DateTime Data { get; set; }
-
-    public decimal Total { get; set; }
-
-    public string Status { get; set; } = "";
-
-    public string NumeroFormatado => $"Pedido #{Numero}";
-
-    public string DataFormatada =>
-        Data.ToString("dd/MM/yyyy 'às' HH:mm");
-
-    public string TotalFormatado =>
-        $"Total: R$ {Total:N2}";
-
-    public Color CorFundoStatus => Status switch
+    private async void VerDetalhes_Clicked(object? sender, EventArgs e)
     {
-        "Pendente" => Color.FromArgb("#FFF0CC"),
-        "Em preparo" => Color.FromArgb("#DDEBFF"),
-        "Concluído" => Color.FromArgb("#DDF5E3"),
-        "Cancelado" => Color.FromArgb("#FFE0E0"),
-        _ => Color.FromArgb("#EEEEEE")
-    };
+        if (sender is Button { CommandParameter: PedidoDto pedido })
+            await Navigation.PushAsync(new DetalhePedidoPage(pedido.Id));
+    }
 
-    public Color CorTextoStatus => Status switch
+    private async void Pedido_Tapped(object? sender, TappedEventArgs e)
     {
-        "Pendente" => Color.FromArgb("#946200"),
-        "Em preparo" => Color.FromArgb("#2456A6"),
-        "Concluído" => Color.FromArgb("#267344"),
-        "Cancelado" => Color.FromArgb("#A94442"),
-        _ => Color.FromArgb("#555555")
-    };
+        if (sender is BindableObject { BindingContext: PedidoDto pedido })
+            await Navigation.PushAsync(new DetalhePedidoPage(pedido.Id));
+    }
 }

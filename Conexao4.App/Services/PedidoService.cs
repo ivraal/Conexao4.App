@@ -52,3 +52,41 @@ public static class PedidoService
         return true;
     }
 }
+
+// Dados simulados usados só pelas telas do admin; saem quando o admin for ligado na API.
+public class PedidoSimulado
+{
+    public string Numero { get; set; } = "";
+
+    public DateTime Data { get; set; }
+
+    public decimal Total { get; set; }
+
+    public string Status { get; set; } = "";
+
+    public string NumeroFormatado => $"Pedido #{Numero}";
+
+    public string DataFormatada =>
+        Data.ToString("dd/MM/yyyy 'às' HH:mm");
+
+    public string TotalFormatado =>
+        $"Total: R$ {Total:N2}";
+
+    public Color CorFundoStatus => Status switch
+    {
+        "Pendente" => Color.FromArgb("#FFF0CC"),
+        "Em preparo" => Color.FromArgb("#DDEBFF"),
+        "Concluído" => Color.FromArgb("#DDF5E3"),
+        "Cancelado" => Color.FromArgb("#FFE0E0"),
+        _ => Color.FromArgb("#EEEEEE")
+    };
+
+    public Color CorTextoStatus => Status switch
+    {
+        "Pendente" => Color.FromArgb("#946200"),
+        "Em preparo" => Color.FromArgb("#2456A6"),
+        "Concluído" => Color.FromArgb("#267344"),
+        "Cancelado" => Color.FromArgb("#A94442"),
+        _ => Color.FromArgb("#555555")
+    };
+}
