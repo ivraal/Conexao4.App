@@ -21,6 +21,10 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
 
+        // Uma instância só para o app todo: mesmo HttpClient e mesmo usuário logado
+        builder.Services.AddSingleton<ApiService>();
+        builder.Services.AddSingleton<AuthService>();
+
         return builder.Build();
     }
 }
