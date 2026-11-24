@@ -10,6 +10,18 @@ public static class ServiceHelper
     public static ApiService Api => Get<ApiService>();
     public static AuthService Auth => Get<AuthService>();
 
+    // Depois do login: admin vai pro painel, cliente vai pras abas.
+    // Abas do cliente: TabBar "cliente" > Tab "inicio" > ShellContent "home" (AppShell.xaml)
+    public static Task IrParaInicioAsync() =>
+        Shell.Current.GoToAsync(Auth.IsAdmin ? "//admin" : "//cliente/inicio/home");
+
+    // Apaga o token e volta pro login
+    public static Task SairAsync()
+    {
+        Auth.Sair();
+        return Shell.Current.GoToAsync("//login");
+    }
+
     // Mostra o erro num alerta. ApiException já vem com a mensagem pronta;
     // qualquer outro erro mostra uma mensagem genérica.
     public static async Task MostrarErroAsync(Exception ex)

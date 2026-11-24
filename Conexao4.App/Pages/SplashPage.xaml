@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Conexao4.App.Pages.SplashPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#241109">
+
+    <VerticalStackLayout
+        VerticalOptions="Center"
+        HorizontalOptions="Center"
+        Spacing="18">
+
+        <Image
+            Source="conexao4_logo_abertura.png"
+            WidthRequest="240"
+            HeightRequest="240"
+            Aspect="AspectFit" />
+
+        <ActivityIndicator
+            IsRunning="True"
+            Color="#E87508"
+            Margin="0,20,0,0" />
+
+    </VerticalStackLayout>
+</ContentPage>

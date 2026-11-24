@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Conexao4.App.Pages.LoginPage"
     BackgroundColor="#241109"
+    Shell.NavBarIsVisible="False"
     Title="Entrar">
 
     <ScrollView BackgroundColor="#241109">
@@ -18,7 +19,6 @@
                 VerticalOptions="Center"
                 Spacing="16">
 
-                <!-- Logo oficial -->
                 <!-- Logo oficial -->
                 <Image
     Source="conexao4_logo_login.png"
@@ -75,6 +75,8 @@
                             Grid.Column="1"
                             x:Name="UsuarioEntry"
                             Placeholder="Usuário ou e-mail"
+                            Keyboard="Email"
+                            ReturnType="Next"
                             PlaceholderColor="#B29A89"
                             TextColor="White"
                             BackgroundColor="Transparent"
@@ -109,6 +111,8 @@
                             TextColor="White"
                             BackgroundColor="Transparent"
                             IsPassword="True"
+                            ReturnType="Done"
+                            Completed="Entrar_Clicked"
                             HeightRequest="50" />
 
                     </Grid>
@@ -120,10 +124,15 @@
     TextColor="#D8A064"
     HorizontalOptions="Fill"
     HorizontalTextAlignment="Center"
-    Margin="0,4,0,8" />
+    Margin="0,4,0,8">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="EsqueciSenha_Tapped" />
+                    </Label.GestureRecognizers>
+                </Label>
 
                 <!-- Entrar -->
                 <Button
+    x:Name="EntrarButton"
     Text="Entrar"
     BackgroundColor="#E87508"
     TextColor="White"
@@ -138,7 +147,11 @@
                     FontSize="13"
                     TextColor="#D8A064"
                     HorizontalTextAlignment="Center"
-                    Margin="0,18,0,0" />
+                    Margin="0,18,0,0">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="Cadastrar_Tapped" />
+                    </Label.GestureRecognizers>
+                </Label>
 
                 <Label
                     Text="BOAS CONEXÕES, GRANDES MOMENTOS."

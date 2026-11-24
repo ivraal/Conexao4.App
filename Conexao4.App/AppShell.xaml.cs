@@ -13,6 +13,9 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(
             nameof(CardapioPage),
             typeof(CardapioPage));
+
+        // Telas abertas por cima de outra (GoToAsync("cadastro"))
+        Routing.RegisterRoute("cadastro", typeof(CadastroPage));
     }
 
     public static async Task DisplayToastAsync(string message)

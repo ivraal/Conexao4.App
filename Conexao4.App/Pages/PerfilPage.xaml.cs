@@ -22,6 +22,6 @@ public partial class PerfilPage : ContentPage
         if (!confirmar)
             return;
 
-        await Shell.Current.GoToAsync("//login");
+        await ServiceHelper.SairAsync();
     }
 }

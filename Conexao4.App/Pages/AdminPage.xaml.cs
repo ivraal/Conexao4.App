@@ -84,6 +84,13 @@ public partial class AdminPage : ContentPage
     private async void Sair_Clicked(
         object? sender, EventArgs e)
     {
-        await Navigation.PopAsync();
+        bool confirmar = await DisplayAlertAsync(
+            "Sair da conta",
+            "Deseja sair do painel administrativo?",
+            "Sair",
+            "Cancelar");
+
+        if (confirmar)
+            await ServiceHelper.SairAsync();
     }
 }

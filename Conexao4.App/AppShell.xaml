@@ -7,12 +7,25 @@
     Shell.FlyoutBehavior="Disabled"
     Title="Conexão 4 Café">
 
+    <!-- Abertura: verifica se já existe sessão salva -->
+    <ShellContent
+        Route="splash"
+        Shell.TabBarIsVisible="False"
+        ContentTemplate="{DataTemplate pages:SplashPage}" />
+
     <!-- Login separado do menu -->
     <ShellContent
         Title="Login"
         Route="login"
         Shell.TabBarIsVisible="False"
         ContentTemplate="{DataTemplate pages:LoginPage}" />
+
+    <!-- Painel do administrador (só pra quem tem a permissão de gerenciar pedidos) -->
+    <ShellContent
+        Title="Painel Administrativo"
+        Route="admin"
+        Shell.TabBarIsVisible="False"
+        ContentTemplate="{DataTemplate pages:AdminPage}" />
 
     <!-- Navegação do cliente -->
     <TabBar
