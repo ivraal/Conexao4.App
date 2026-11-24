@@ -35,6 +35,9 @@ public partial class LoginPage : ContentPage
         try
         {
             await ServiceHelper.Auth.LoginAsync(usuario, senha);
+
+            // Fecha o teclado antes de trocar de tela
+            await SenhaEntry.HideSoftInputAsync(CancellationToken.None);
             await ServiceHelper.IrParaInicioAsync();
         }
         catch (Exception ex)

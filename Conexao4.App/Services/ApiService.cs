@@ -23,7 +23,13 @@ public class ApiService
 
     public ApiService()
     {
-        _http = new HttpClient
+        // UseCookies = false: o app se identifica só pelo token Bearer.
+        // Se o HttpClient guardasse os cookies que o ABP manda (XSRF-TOKEN),
+        // o ABP passaria a exigir o token antiforgery (proteção de navegador)
+        // e todo POST/PUT/DELETE voltaria 400.
+        var handler = new HttpClientHandler { UseCookies = false };
+
+        _http = new HttpClient(handler)
         {
             BaseAddress = new Uri(ApiConfig.BaseUrl),
             Timeout = TimeSpan.FromSeconds(20)

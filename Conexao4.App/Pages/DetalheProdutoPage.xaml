@@ -67,10 +67,14 @@
                 HeightRequest="245"
                 Padding="0">
 
-                <Image
-                    Source="{Binding Categoria, Converter={StaticResource CategoriaImagemConverter}}"
-                    Aspect="AspectFill"
-                    HeightRequest="245" />
+                <Grid HeightRequest="245">
+                    <Image
+                        Source="{Binding Categoria, Converter={StaticResource CategoriaImagemConverter}}"
+                        Aspect="AspectFill" />
+                    <Image
+                        Source="{Binding UrlImagem}"
+                        Aspect="AspectFill" />
+                </Grid>
             </Border>
 
             <!-- Categoria -->
@@ -236,7 +240,17 @@
             </Border>
 
             <!-- Botão principal -->
+            <Label
+                x:Name="IndisponivelLabel"
+                Text="Este produto está indisponível no momento."
+                IsVisible="False"
+                FontSize="15"
+                FontAttributes="Bold"
+                TextColor="#A94442"
+                HorizontalTextAlignment="Center" />
+
             <Button
+                x:Name="AdicionarButton"
                 Text="Adicionar ao carrinho"
                 BackgroundColor="#E87508"
                 TextColor="White"

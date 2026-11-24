@@ -1,61 +1,45 @@
-
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using Conexao4.App.Models;
-
 namespace Conexao4.App.Pages;
 
 public partial class DetalheProdutoPage : ContentPage
 {
-    private readonly Produto _produto;
-    private readonly List<Produto> _carrinho;
+    private readonly ProdutoDto _produto;
     private int _quantidade = 1;
 
-    public DetalheProdutoPage(
-        Produto produto,
-        List<Produto> carrinho)
+    // Recebe o produto que já veio na lista do cardápio
+    public DetalheProdutoPage(ProdutoDto produto)
     {
         InitializeComponent();
-        BindingContext = produto;
 
         _produto = produto;
-        _carrinho = carrinho;
+        BindingContext = produto;
 
         NomeLabel.Text = produto.Nome;
-        CategoriaLabel.Text = produto.Categoria;
-        PrecoLabel.Text = FormatarPreco(produto.Preco);
+        CategoriaLabel.Text = produto.CategoriaTexto;
+        PrecoLabel.Text = produto.PrecoFormatado;
+        DescricaoLabel.Text = string.IsNullOrWhiteSpace(produto.Descricao)
+            ? "Produto especial da Conexão 4 Café."
+            : produto.Descricao;
 
-        // Descrição temporária até confirmarmos
-        // se o modelo Produto possui essa propriedade.
-        DescricaoLabel.Text =
-    string.IsNullOrWhiteSpace(produto.Descricao)
-        ? "Produto especial da Conexão 4 Café."
-        : produto.Descricao;
+        IndisponivelLabel.IsVisible = !produto.Disponivel;
+        AdicionarButton.IsEnabled = produto.Disponivel;
 
         AtualizarTotal();
-    }
-
-    private static string FormatarPreco(decimal valor)
-    {
-        return valor.ToString(
-            "C",
-            new CultureInfo("pt-BR"));
     }
 
     private void AtualizarTotal()
     {
         QuantidadeLabel.Text = _quantidade.ToString();
-
-        decimal total = _produto.Preco * _quantidade;
-
-        TotalLabel.Text = $"Total: {FormatarPreco(total)}";
+        TotalLabel.Text = $"Total: {Formato.Dinheiro(_produto.Preco * _quantidade)}";
+        AdicionarButton.Text = $"Adicionar ao carrinho – {Formato.Dinheiro(_produto.Preco * _quantidade)}";
     }
 
     private void Aumentar_Clicked(object? sender, EventArgs e)
     {
-        _quantidade++;
-        AtualizarTotal();
+        if (_quantidade < 99)
+        {
+            _quantidade++;
+            AtualizarTotal();
+        }
     }
 
     private void Diminuir_Clicked(object? sender, EventArgs e)
@@ -67,20 +51,18 @@ public partial class DetalheProdutoPage : ContentPage
         }
     }
 
-    private async void AdicionarCarrinho_Clicked(
-        object? sender,
-        EventArgs e)
+    private async void AdicionarCarrinho_Clicked(object? sender, EventArgs e)
     {
-        for (int i = 0; i < _quantidade; i++)
+        AdicionarButton.IsEnabled = false;
+        try
         {
-            _carrinho.Add(_produto);
+            await CarrinhoHelper.AdicionarAsync(_produto, _quantidade);
+            await Navigation.PopAsync();
         }
-
-        await DisplayAlertAsync(
-            "Carrinho",
-            $"{_quantidade} unidade(s) de {_produto.Nome} adicionada(s)!",
-            "OK");
-
-        await Navigation.PopAsync();
+        catch (Exception ex)
+        {
+            AdicionarButton.IsEnabled = true;
+            await ServiceHelper.MostrarErroAsync(ex);
+        }
     }
 }

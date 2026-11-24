@@ -93,7 +93,7 @@
                 <Button
                     x:Name="BtnCafes"
                     Text="Cafés"
-                    CommandParameter="Cafés"
+                    CommandParameter="Cafes"
                     Clicked="Categoria_Clicked"
                     CornerRadius="18"
                     HeightRequest="40"
@@ -102,7 +102,7 @@
                 <Button
                     x:Name="BtnBebidas"
                     Text="Bebidas"
-                    CommandParameter="Bebidas"
+                    CommandParameter="BebidasGeladas"
                     Clicked="Categoria_Clicked"
                     CornerRadius="18"
                     HeightRequest="40"
@@ -170,13 +170,19 @@
                 FontSize="13"
                 TextColor="#8B6B55" />
 
-            <CollectionView
+            <RefreshView
                 Grid.Row="2"
+                x:Name="AtualizarView"
+                RefreshColor="#E87508"
+                Refreshing="AtualizarView_Refreshing">
+
+            <CollectionView
                 x:Name="ListaProdutos"
                 SelectionMode="None">
 
                 <CollectionView.EmptyView>
                     <Label
+                        x:Name="VazioLabel"
                         Text="Nenhum produto encontrado."
                         TextColor="#74452B"
                         FontSize="16"
@@ -195,6 +201,16 @@
                             Padding="12"
                             Margin="0,0,0,12">
 
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="Produto_Tapped" />
+                            </Border.GestureRecognizers>
+
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding Disponivel}" Value="False">
+                                    <Setter Property="Opacity" Value="0.55" />
+                                </DataTrigger>
+                            </Border.Triggers>
+
                             <Grid
                                 ColumnDefinitions="108,*"
                                 ColumnSpacing="12">
@@ -208,9 +224,14 @@
                                     WidthRequest="104"
                                     VerticalOptions="Start">
 
-                                    <Image
-                                        Source="{Binding Categoria, Converter={StaticResource CategoriaImagemConverter}}"
-                                        Aspect="AspectFill" />
+                                    <Grid>
+                                        <Image
+                                            Source="{Binding Categoria, Converter={StaticResource CategoriaImagemConverter}}"
+                                            Aspect="AspectFill" />
+                                        <Image
+                                            Source="{Binding UrlImagem}"
+                                            Aspect="AspectFill" />
+                                    </Grid>
 
                                 </Border>
 
@@ -228,7 +249,7 @@
                                         LineBreakMode="TailTruncation" />
 
                                     <Label
-                                        Text="{Binding Categoria}"
+                                        Text="{Binding CategoriaTexto}"
                                         FontSize="12"
                                         TextColor="#B46A27" />
 
@@ -240,14 +261,29 @@
                                         LineBreakMode="TailTruncation" />
 
                                     <Label
-                                        Text="{Binding Preco, StringFormat='R$ {0:F2}'}"
+                                        Text="{Binding PrecoFormatado}"
                                         FontSize="19"
                                         FontAttributes="Bold"
                                         TextColor="#C65A08" />
 
 
+                                    <Label
+                                        Text="Indisponível no momento"
+                                        IsVisible="False"
+                                        FontSize="13"
+                                        FontAttributes="Bold"
+                                        TextColor="#A94442"
+                                        HorizontalOptions="End">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Disponivel}" Value="False">
+                                                <Setter Property="IsVisible" Value="True" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+
                                     <Button
     Text="Adicionar"
+    IsVisible="{Binding Disponivel}"
     BackgroundColor="#E87508"
     TextColor="White"
     FontAttributes="Bold"
@@ -267,6 +303,14 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+            </RefreshView>
+
+            <ActivityIndicator
+                Grid.Row="2"
+                x:Name="CarregandoIndicator"
+                Color="#E87508"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
 
         </Grid>
     </Grid>

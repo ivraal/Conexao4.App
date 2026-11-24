@@ -42,6 +42,9 @@ public partial class CadastroPage : ContentPage
         {
             // Cria a conta e já entra com ela
             await ServiceHelper.Auth.CadastrarAsync(email, senha);
+
+            // Fecha o teclado antes de trocar de tela
+            await ConfirmarSenhaEntry.HideSoftInputAsync(CancellationToken.None);
             await ServiceHelper.IrParaInicioAsync();
         }
         catch (Exception ex)
