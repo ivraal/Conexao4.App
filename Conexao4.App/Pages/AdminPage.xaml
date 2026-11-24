@@ -6,6 +6,11 @@
     Title="Painel Administrativo"
     BackgroundColor="#F8F1E9">
 
+    <RefreshView
+        x:Name="AtualizarView"
+        RefreshColor="#E87508"
+        Refreshing="AtualizarView_Refreshing">
+
     <ScrollView>
 
         <VerticalStackLayout
@@ -90,19 +95,19 @@
                     <VerticalStackLayout Spacing="10">
 
                         <Label
-                            Text="Produtos"
+                            Text="Vendas hoje"
                             FontSize="14"
                             TextColor="#736257" />
 
                         <Label
-                            x:Name="TotalProdutosLabel"
-                            Text="0"
-                            FontSize="27"
+                            x:Name="VendasHojeLabel"
+                            Text="R$ 0,00"
+                            FontSize="22"
                             FontAttributes="Bold"
                             TextColor="#321B10" />
 
                         <Label
-                            Text="Cadastrados"
+                            Text="Sem os cancelados"
                             FontSize="12"
                             TextColor="#B46A27" />
 
@@ -122,19 +127,19 @@
                     <VerticalStackLayout Spacing="10">
 
                         <Label
-                            Text="Pedidos"
+                            Text="Pedidos hoje"
                             FontSize="14"
                             TextColor="#736257" />
 
                         <Label
-                            x:Name="TotalPedidosLabel"
+                            x:Name="PedidosHojeLabel"
                             Text="0"
                             FontSize="27"
                             FontAttributes="Bold"
                             TextColor="#321B10" />
 
                         <Label
-                            Text="Registrados"
+                            Text="Feitos hoje"
                             FontSize="12"
                             TextColor="#B46A27" />
 
@@ -166,7 +171,7 @@
                             TextColor="#C65A08" />
 
                         <Label
-                            Text="Aguardando preparo"
+                            Text="Aguardando confirmação"
                             FontSize="12"
                             TextColor="#B46A27"
                             LineBreakMode="WordWrap" />
@@ -187,12 +192,12 @@
                     <VerticalStackLayout Spacing="10">
 
                         <Label
-                            Text="Valor registrado"
+                            Text="Ticket médio"
                             FontSize="14"
                             TextColor="#736257" />
 
                         <Label
-                            x:Name="ValorPedidosLabel"
+                            x:Name="TicketMedioLabel"
                             Text="R$ 0,00"
                             FontSize="22"
                             FontAttributes="Bold"
@@ -200,7 +205,7 @@
                             LineBreakMode="WordWrap" />
 
                         <Label
-                            Text="Pedidos simulados"
+                            Text="Por pedido hoje"
                             FontSize="12"
                             TextColor="#B46A27" />
 
@@ -208,6 +213,58 @@
                 </Border>
 
             </Grid>
+
+            <!-- Mais vendidos -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#EAD9C7"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Mais vendidos"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#321B10" />
+
+                    <VerticalStackLayout x:Name="TopProdutosStack" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label
+                                            Text="{Binding Nome}"
+                                            FontSize="15"
+                                            FontAttributes="Bold"
+                                            TextColor="#321B10" />
+                                        <Label
+                                            Text="{Binding Quantidade, StringFormat='{0} vendido(s)'}"
+                                            FontSize="12"
+                                            TextColor="#736257" />
+                                    </VerticalStackLayout>
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="{Binding ReceitaFormatada}"
+                                        FontSize="15"
+                                        FontAttributes="Bold"
+                                        TextColor="#74452B"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                        <BindableLayout.EmptyView>
+                            <Label
+                                Text="Nenhuma venda ainda."
+                                FontSize="13"
+                                TextColor="#736257" />
+                        </BindableLayout.EmptyView>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
 
             <!-- Menu administrativo -->
             <VerticalStackLayout Spacing="12">
@@ -279,4 +336,5 @@
 
         </VerticalStackLayout>
     </ScrollView>
+    </RefreshView>
 </ContentPage>

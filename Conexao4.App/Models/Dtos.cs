@@ -73,6 +73,29 @@ public class PedidoDto
     public string StatusTexto => Status.Texto();
     public Color CorFundoStatus => Status.CorFundo();
     public Color CorTextoStatus => Status.CorTexto();
+
+    // Usados na tela do admin (Gerenciar Pedidos)
+    public string ClienteTexto => string.IsNullOrWhiteSpace(NomeCliente) ? "Cliente" : NomeCliente!;
+    public bool Encerrado => Status is StatusPedido.Entregue or StatusPedido.Cancelado;
+    public bool PodeAvancar => !Encerrado;
+    public bool PodeCancelar => !Encerrado;
+
+    // Próxima etapa: Pendente → Confirmado → Em preparo → Pronto → Entregue
+    public StatusPedido ProximoStatus => Status switch
+    {
+        StatusPedido.Pendente => StatusPedido.Confirmado,
+        StatusPedido.Confirmado => StatusPedido.EmPreparo,
+        StatusPedido.EmPreparo => StatusPedido.Pronto,
+        _ => StatusPedido.Entregue
+    };
+
+    public string TextoAvancar => ProximoStatus switch
+    {
+        StatusPedido.Confirmado => "Confirmar",
+        StatusPedido.EmPreparo => "Iniciar preparo",
+        StatusPedido.Pronto => "Marcar pronto",
+        _ => "Marcar entregue"
+    };
 }
 
 // Corpo do POST finalizar-carrinho
@@ -98,6 +121,8 @@ public class TopProdutoDto
     public string Nome { get; set; } = "";
     public int Quantidade { get; set; }
     public decimal Receita { get; set; }
+
+    public string ReceitaFormatada => Formato.Dinheiro(Receita);
 }
 
 // Formatos de lista do ABP: { items } e { totalCount, items }

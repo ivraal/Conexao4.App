@@ -1,93 +1,133 @@
-
-using System;
-using System.Linq;
-using Conexao4.App.Services;
-
 namespace Conexao4.App.Pages;
 
 public partial class GerenciarPedidosPage : ContentPage
 {
+    // Opções do filtro: null = todos
+    private static readonly (string Texto, StatusPedido? Status)[] Filtros =
+    {
+        ("Todos os pedidos", null),
+        (StatusPedido.Pendente.Texto(), StatusPedido.Pendente),
+        (StatusPedido.Confirmado.Texto(), StatusPedido.Confirmado),
+        (StatusPedido.EmPreparo.Texto(), StatusPedido.EmPreparo),
+        (StatusPedido.Pronto.Texto(), StatusPedido.Pronto),
+        (StatusPedido.Entregue.Texto(), StatusPedido.Entregue),
+        (StatusPedido.Cancelado.Texto(), StatusPedido.Cancelado)
+    };
+
+    private bool _ocupado;
+
     public GerenciarPedidosPage()
     {
         InitializeComponent();
-        AtualizarLista();
+
+        FiltroPicker.ItemsSource = Filtros.Select(f => f.Texto).ToList();
+        FiltroPicker.SelectedIndex = 0; // dispara o primeiro carregamento
     }
 
-    // Carrega os pedidos registrados
-    private void AtualizarLista()
+    private StatusPedido? StatusSelecionado =>
+        FiltroPicker.SelectedIndex > 0 ? Filtros[FiltroPicker.SelectedIndex].Status : null;
+
+    private async void Filtro_Changed(object? sender, EventArgs e)
     {
-        ListaPedidos.ItemsSource = null;
-        ListaPedidos.ItemsSource = PedidoService.ObterPedidos();
+        await CarregarAsync(mostrarIndicador: true);
     }
 
-    // Atualiza a lista sempre que voltar para esta tela
-    protected override void OnAppearing()
+    private async void AtualizarView_Refreshing(object? sender, EventArgs e)
     {
-        base.OnAppearing();
-        AtualizarLista();
+        await CarregarAsync(mostrarIndicador: false);
+        AtualizarView.IsRefreshing = false;
     }
 
-    // Exibe informações do pedido
-    private async void VerDetalhes_Clicked(object? sender, EventArgs e)
+    // GET /api/app/pedido/todos?Status=N (sem Status = todos), mais novos primeiro
+    private async Task CarregarAsync(bool mostrarIndicador)
     {
-        if (sender is Button botao &&
-            botao.CommandParameter is PedidoSimulado pedido)
+        CarregandoIndicator.IsRunning = mostrarIndicador;
+        CarregandoIndicator.IsVisible = mostrarIndicador;
+
+        try
         {
-            await DisplayAlertAsync(
-                $"Pedido #{pedido.Numero}",
-                $"Data: {pedido.DataFormatada}\n" +
-                $"Total: {pedido.TotalFormatado}\n" +
-                $"Status: {pedido.Status}",
-                "OK");
+            string rota = "/api/app/pedido/todos?MaxResultCount=100";
+            if (StatusSelecionado is StatusPedido status)
+                rota += $"&Status={(int)status}";
+
+            var resultado = await ServiceHelper.Api.GetAsync<PagedResult<PedidoDto>>(rota);
+            ListaPedidos.ItemsSource = resultado.Items;
+        }
+        catch (Exception ex)
+        {
+            await ServiceHelper.MostrarErroAsync(ex);
+        }
+        finally
+        {
+            CarregandoIndicator.IsRunning = false;
+            CarregandoIndicator.IsVisible = false;
         }
     }
 
-    // Altera o status para Em preparo
-    private async void EmPreparo_Clicked(object? sender, EventArgs e)
+    private async void VerDetalhes_Clicked(object? sender, EventArgs e)
     {
-        await AlterarStatus(sender, "Em preparo");
+        if (sender is not Button { CommandParameter: PedidoDto pedido })
+            return;
+
+        string itens = string.Join("\n", pedido.Itens.Select(i => $"{i.Quantidade}x {i.NomeProduto} ({i.SubtotalFormatado})"));
+        string observacao = string.IsNullOrWhiteSpace(pedido.Observacao) ? "Nenhuma" : pedido.Observacao;
+
+        await DisplayAlertAsync(
+            $"Pedido #{pedido.Id}",
+            $"Cliente: {pedido.ClienteTexto}\n" +
+            $"Data: {pedido.DataTexto}\n" +
+            $"Status: {pedido.StatusTexto}\n\n" +
+            $"{itens}\n\n" +
+            $"Total: {pedido.TotalFormatado}\n" +
+            $"Pagamento: {pedido.FormaPagamento.Texto()}\n" +
+            $"Modalidade: {pedido.TipoPedido.Texto()}\n" +
+            $"Observações: {observacao}",
+            "OK");
     }
 
-    // Altera o status para Concluído
-    private async void Concluir_Clicked(object? sender, EventArgs e)
+    private async void Avancar_Clicked(object? sender, EventArgs e)
     {
-        await AlterarStatus(sender, "Concluído");
+        if (sender is Button { CommandParameter: PedidoDto pedido })
+            await AlterarStatusAsync(pedido, pedido.ProximoStatus);
     }
 
-    // Altera o status para Cancelado
     private async void Cancelar_Clicked(object? sender, EventArgs e)
     {
-        await AlterarStatus(sender, "Cancelado");
+        if (sender is Button { CommandParameter: PedidoDto pedido })
+            await AlterarStatusAsync(pedido, StatusPedido.Cancelado);
     }
 
-    // Método compartilhado pelos três botões
-    private async System.Threading.Tasks.Task AlterarStatus(
-        object? sender, string novoStatus)
+    // POST /api/app/pedido/{id}/alterar-status?status=N
+    private async Task AlterarStatusAsync(PedidoDto pedido, StatusPedido novoStatus)
     {
-        if (sender is not Button botao ||
-            botao.CommandParameter is not PedidoSimulado pedido)
+        if (_ocupado)
             return;
 
         bool confirmar = await DisplayAlertAsync(
             "Alterar status",
-            $"Alterar o pedido #{pedido.Numero} para {novoStatus}?",
+            $"Alterar o pedido #{pedido.Id} para \"{novoStatus.Texto()}\"?",
             "Confirmar",
             "Voltar");
 
         if (!confirmar)
             return;
 
-        bool atualizado = PedidoService.AtualizarStatus(
-            pedido.Numero, novoStatus);
-
-        if (atualizado)
+        _ocupado = true;
+        try
         {
-            AtualizarLista();
-
-            await DisplayAlertAsync(
-                "Status atualizado",
-                $"Pedido #{pedido.Numero}: {novoStatus}",
-                "OK");
+            await ServiceHelper.Api.PostAsync<PedidoDto>(
+                $"/api/app/pedido/{pedido.Id}/alterar-status?status={(int)novoStatus}");
         }
+        catch (Exception ex)
+        {
+            await ServiceHelper.MostrarErroAsync(ex);
+        }
+        finally
+        {
+            _ocupado = false;
+        }
+
+        // Recarrega mesmo se der erro, pra mostrar o status real
+        await CarregarAsync(mostrarIndicador: false);
     }
 }

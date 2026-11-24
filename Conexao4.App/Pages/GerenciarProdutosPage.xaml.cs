@@ -1,80 +1,88 @@
-
-using System;
-using System.Collections.Generic;
-using Conexao4.App.Models;
-using Conexao4.App.Services;
-
 namespace Conexao4.App.Pages;
 
 public partial class GerenciarProdutosPage : ContentPage
 {
-    private readonly List<Produto> _produtos;
+    private bool _carregouUmaVez;
 
     public GerenciarProdutosPage()
     {
         InitializeComponent();
-
-        // Carrega os produtos que já usamos no cardápio
-        _produtos = DadosSimulados.ObterProdutos();
-
-        AtualizarLista();
     }
 
-    protected override void OnAppearing()
+    // Recarrega ao voltar do formulário (cadastro ou edição)
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-
-        AtualizarLista();
-    }
-    private void AtualizarLista()
-    {
-        ListaProdutos.ItemsSource = null;
-        ListaProdutos.ItemsSource = _produtos.ToList();
+        await CarregarAsync(mostrarIndicador: !_carregouUmaVez);
     }
 
-    private async void CadastrarProduto_Clicked(
-        object? sender, EventArgs e)
+    private async void AtualizarView_Refreshing(object? sender, EventArgs e)
     {
-        await Navigation.PushAsync(
-            new CadastrarProdutoPage());
+        await CarregarAsync(mostrarIndicador: false);
+        AtualizarView.IsRefreshing = false;
     }
 
-    private async void EditarProduto_Clicked(
-        object? sender, EventArgs e)
+    // GET /api/app/produto (inclui os indisponíveis)
+    private async Task CarregarAsync(bool mostrarIndicador)
     {
-        if (sender is Button botao &&
-            botao.CommandParameter is Produto produto)
+        CarregandoIndicator.IsRunning = mostrarIndicador;
+        CarregandoIndicator.IsVisible = mostrarIndicador;
+
+        try
         {
-            await Navigation.PushAsync(
-                new CadastrarProdutoPage(produto));
-
-            AtualizarLista();
+            var resultado = await ServiceHelper.Api.GetAsync<PagedResult<ProdutoDto>>("/api/app/produto?MaxResultCount=100");
+            ListaProdutos.ItemsSource = resultado.Items
+                .OrderBy(p => p.Categoria)
+                .ThenBy(p => p.Nome)
+                .ToList();
+            _carregouUmaVez = true;
+        }
+        catch (Exception ex)
+        {
+            await ServiceHelper.MostrarErroAsync(ex);
+        }
+        finally
+        {
+            CarregandoIndicator.IsRunning = false;
+            CarregandoIndicator.IsVisible = false;
         }
     }
 
-    private async void ExcluirProduto_Clicked(
-        object? sender, EventArgs e)
+    private async void CadastrarProduto_Clicked(object? sender, EventArgs e)
     {
-        if (sender is Button botao &&
-            botao.CommandParameter is Produto produto)
+        await Navigation.PushAsync(new CadastrarProdutoPage());
+    }
+
+    private async void EditarProduto_Clicked(object? sender, EventArgs e)
+    {
+        if (sender is Button { CommandParameter: ProdutoDto produto })
+            await Navigation.PushAsync(new CadastrarProdutoPage(produto));
+    }
+
+    // DELETE /api/app/produto/{id}
+    private async void ExcluirProduto_Clicked(object? sender, EventArgs e)
+    {
+        if (sender is not Button { CommandParameter: ProdutoDto produto })
+            return;
+
+        bool confirmar = await DisplayAlertAsync(
+            "Excluir produto",
+            $"Deseja realmente excluir {produto.Nome}?\n" +
+            "Se quiser só tirar do cardápio por um tempo, edite e desligue \"Disponível\".",
+            "Excluir",
+            "Cancelar");
+
+        if (!confirmar)
+            return;
+
+        try
         {
-            bool confirmar = await DisplayAlertAsync(
-                "Excluir Produto",
-                $"Deseja realmente excluir {produto.Nome}?",
-                "Excluir",
-                "Cancelar");
-
-            if (!confirmar)
-                return;
-
-            _produtos.Remove(produto);
-
-            AtualizarLista();
-
-            await DisplayAlertAsync(
-                "Produto excluído",
-                $"{produto.Nome} foi removido da lista.",
-                "OK");
+            await ServiceHelper.Api.DeleteAsync($"/api/app/produto/{produto.Id}");
+            await CarregarAsync(mostrarIndicador: false);
+        }
+        catch (Exception ex)
+        {
+            await ServiceHelper.MostrarErroAsync(ex);
         }
     }
 }

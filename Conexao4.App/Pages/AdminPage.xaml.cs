@@ -1,9 +1,3 @@
-
-using System;
-using System.Globalization;
-using System.Linq;
-using Conexao4.App.Services;
-
 namespace Conexao4.App.Pages;
 
 public partial class AdminPage : ContentPage
@@ -11,78 +5,57 @@ public partial class AdminPage : ContentPage
     public AdminPage()
     {
         InitializeComponent();
-        AtualizarIndicadores();
     }
 
-    protected override void OnAppearing()
+    // Recarrega ao voltar das outras telas do admin (um pedido pode ter mudado)
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        AtualizarIndicadores();
+        await CarregarAsync();
     }
 
-    private void AtualizarIndicadores()
+    private async void AtualizarView_Refreshing(object? sender, EventArgs e)
     {
-        // Produtos cadastrados
-        var produtos = DadosSimulados.ObterProdutos();
-
-        TotalProdutosLabel.Text =
-            produtos.Count.ToString();
-
-        // Pedidos registrados
-        var pedidos = PedidoService.ObterPedidos();
-
-        TotalPedidosLabel.Text =
-            pedidos.Count.ToString();
-
-        // Pedidos pendentes
-        int pendentes = pedidos.Count(p =>
-            string.Equals(
-                p.Status,
-                "Pendente",
-                StringComparison.OrdinalIgnoreCase));
-
-        PedidosPendentesLabel.Text =
-            pendentes.ToString();
-
-
-        // Calcula o valor total sem incluir pedidos cancelados
-        decimal valorTotal = pedidos
-            .Where(p => !string.Equals(
-                p.Status,
-                "Cancelado",
-                StringComparison.OrdinalIgnoreCase))
-            .Sum(p => p.Total);
-
-        ValorPedidosLabel.Text =
-            valorTotal.ToString(
-                "C",
-                new CultureInfo("pt-BR"));
-
+        await CarregarAsync();
+        AtualizarView.IsRefreshing = false;
     }
 
-    private async void GerenciarProdutos_Clicked(
-        object? sender, EventArgs e)
+    // GET /api/app/pedido/dashboard (o back já calcula tudo)
+    private async Task CarregarAsync()
     {
-        await Navigation.PushAsync(
-            new GerenciarProdutosPage());
+        try
+        {
+            var dashboard = await ServiceHelper.Api.GetAsync<DashboardDto>("/api/app/pedido/dashboard");
+
+            VendasHojeLabel.Text = Formato.Dinheiro(dashboard.VendasHoje);
+            PedidosHojeLabel.Text = dashboard.PedidosHoje.ToString();
+            PedidosPendentesLabel.Text = dashboard.PedidosPendentes.ToString();
+            TicketMedioLabel.Text = Formato.Dinheiro(dashboard.TicketMedio);
+
+            BindableLayout.SetItemsSource(TopProdutosStack, dashboard.TopProdutos.Take(5).ToList());
+        }
+        catch (Exception ex)
+        {
+            await ServiceHelper.MostrarErroAsync(ex);
+        }
     }
 
-    private async void CadastrarProduto_Clicked(
-        object? sender, EventArgs e)
+    private async void GerenciarProdutos_Clicked(object? sender, EventArgs e)
     {
-        await Navigation.PushAsync(
-            new CadastrarProdutoPage());
+        await Navigation.PushAsync(new GerenciarProdutosPage());
     }
 
-    private async void GerenciarPedidos_Clicked(
-        object? sender, EventArgs e)
+    private async void CadastrarProduto_Clicked(object? sender, EventArgs e)
     {
-        await Navigation.PushAsync(
-            new GerenciarPedidosPage());
+        await Navigation.PushAsync(new CadastrarProdutoPage());
     }
 
-    private async void Sair_Clicked(
-        object? sender, EventArgs e)
+    private async void GerenciarPedidos_Clicked(object? sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new GerenciarPedidosPage());
+    }
+
+    private async void Sair_Clicked(object? sender, EventArgs e)
     {
         bool confirmar = await DisplayAlertAsync(
             "Sair da conta",

@@ -137,15 +137,6 @@
                                 FontSize="15"
                                 HeightRequest="50">
 
-                                <Picker.Items>
-                                    <x:String>Cafés</x:String>
-                                    <x:String>Bebidas geladas</x:String>
-                                    <x:String>Lanches</x:String>
-                                    <x:String>Doces</x:String>
-                                    <x:String>Salgados</x:String>
-                                    <x:String>Especiais</x:String>
-                                    <x:String>Outros</x:String>
-                                </Picker.Items>
 
                             </Picker>
 
@@ -237,6 +228,65 @@
 
                     </VerticalStackLayout>
 
+                    <!-- URL da imagem -->
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="Imagem (URL)"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#321B10" />
+
+                        <Border
+                            BackgroundColor="#FAF6F1"
+                            Stroke="#EAD9C7"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,0">
+
+                            <Entry
+                                x:Name="UrlImagemEntry"
+                                Placeholder="https://..."
+                                PlaceholderColor="#A68C79"
+                                TextColor="#321B10"
+                                BackgroundColor="Transparent"
+                                Keyboard="Url"
+                                FontSize="14"
+                                HeightRequest="50" />
+
+                        </Border>
+
+                        <Label
+                            Text="Opcional. Sem imagem, o app usa a foto padrão da categoria."
+                            FontSize="12"
+                            TextColor="#94745E" />
+
+                    </VerticalStackLayout>
+
+                    <!-- Disponível -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                        <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                            <Label
+                                Text="Disponível no cardápio"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#321B10" />
+                            <Label
+                                Text="Desligado: o produto aparece como indisponível e não pode ser pedido."
+                                FontSize="12"
+                                TextColor="#94745E" />
+                        </VerticalStackLayout>
+
+                        <Switch
+                            Grid.Column="1"
+                            x:Name="DisponivelSwitch"
+                            IsToggled="True"
+                            OnColor="#E87508"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
                 </VerticalStackLayout>
             </Border>
 
@@ -244,6 +294,7 @@
             <VerticalStackLayout Spacing="12">
 
                 <Button
+                    x:Name="SalvarButton"
                     Text="Salvar Produto"
                     BackgroundColor="#E87508"
                     TextColor="White"

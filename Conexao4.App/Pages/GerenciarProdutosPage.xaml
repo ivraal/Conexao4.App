@@ -75,9 +75,14 @@
                 HeightRequest="54"
                 Clicked="CadastrarProduto_Clicked" />
 
-            <!-- Lista de produtos -->
-            <CollectionView
+            <!-- Lista de produtos (puxar pra baixo atualiza) -->
+            <RefreshView
                 Grid.Row="2"
+                x:Name="AtualizarView"
+                RefreshColor="#E87508"
+                Refreshing="AtualizarView_Refreshing">
+
+            <CollectionView
                 x:Name="ListaProdutos"
                 SelectionMode="None">
 
@@ -138,9 +143,15 @@
                                         HeightRequest="100"
                                         VerticalOptions="Start">
 
-                                        <Image
-                                            Source="{Binding Categoria, Converter={StaticResource CategoriaImagemConverter}}"
-                                            Aspect="AspectFill" />
+                                        <!-- Foto da categoria por baixo; a da URL cobre quando carrega -->
+                                        <Grid>
+                                            <Image
+                                                Source="{Binding Categoria, Converter={StaticResource CategoriaImagemConverter}}"
+                                                Aspect="AspectFill" />
+                                            <Image
+                                                Source="{Binding UrlImagem}"
+                                                Aspect="AspectFill" />
+                                        </Grid>
 
                                     </Border>
 
@@ -159,9 +170,22 @@
                                             MaxLines="2" />
 
                                         <Label
-                                            Text="{Binding Categoria}"
+                                            Text="{Binding CategoriaTexto}"
                                             FontSize="13"
                                             TextColor="#B46A27" />
+
+                                        <Label
+                                            Text="Indisponível"
+                                            FontSize="12"
+                                            FontAttributes="Bold"
+                                            TextColor="#B44837"
+                                            IsVisible="False">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Disponivel}" Value="False">
+                                                    <Setter Property="IsVisible" Value="True" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
 
                                         <Label
                                             Text="{Binding Descricao}"
@@ -171,7 +195,7 @@
                                             MaxLines="2" />
 
                                         <Label
-                                            Text="{Binding Preco, StringFormat='R$ {0:F2}'}"
+                                            Text="{Binding PrecoFormatado}"
                                             FontSize="20"
                                             FontAttributes="Bold"
                                             TextColor="#C65A08" />
@@ -228,6 +252,14 @@
                 </CollectionView.ItemTemplate>
 
             </CollectionView>
+            </RefreshView>
+
+            <ActivityIndicator
+                Grid.Row="2"
+                x:Name="CarregandoIndicator"
+                Color="#E87508"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
 
         </Grid>
     </Grid>
